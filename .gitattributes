@@ -1,0 +1,19 @@
+# Normalisation des fins de ligne dans le dépôt Git
+* text=auto
+
+# Scripts Windows : fins de ligne CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Scripts POSIX : fins de ligne LF
+gradlew text eol=lf
+*.sh text eol=lf
+
+# Fichiers binaires : aucune conversion
+*.jar binary
+*.apk binary
+*.aab binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.zip binary
