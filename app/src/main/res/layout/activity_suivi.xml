@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!--
+ Projet : FitCoach
+ Fichier : activity_suivi.xml
+ Description : Interface de validation de la séance et du ressenti
+ Responsable(s) :
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/step5" android:textSize="12sp" android:textColor="@color/ink" android:textStyle="bold" android:layout_marginBottom="10dp"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/title_suivi" android:textSize="24sp" android:textColor="@color/ink" android:textStyle="bold" android:layout_marginBottom="10dp"/>
+    <TextView android:id="@+id/summary" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:textColor="@color/muted" android:layout_marginBottom="10dp" android:background="@drawable/bg_card"/>
+    <TextView android:id="@+id/validation_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textColor="@color/muted" android:layout_marginBottom="10dp"/>
+    <CheckBox android:id="@+id/completed" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/completed_session"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/feeling_label" android:textSize="16sp" android:textColor="@color/ink" android:textStyle="bold" android:layout_marginBottom="10dp" android:layout_marginTop="12dp"/>
+    <EditText android:id="@+id/feeling" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/feeling_hint" android:inputType="textCapSentences|textMultiLine" android:maxLength="300" android:minLines="3" android:gravity="top"/>
+    <Button android:id="@+id/validate" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/validate" android:textAllCaps="false" android:minHeight="48dp"/>
+    <Button android:id="@+id/clear" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/clear_validation" android:textAllCaps="false" android:minHeight="48dp"/>
+    <Button android:id="@+id/back" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/back" android:textAllCaps="false" android:minHeight="48dp"/>
+  </LinearLayout>
+</ScrollView>
