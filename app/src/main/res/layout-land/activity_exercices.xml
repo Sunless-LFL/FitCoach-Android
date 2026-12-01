@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!--
+ Projet : FitCoach
+ Fichier : activity_exercices.xml
+ Description : Interface des exercices en mode paysage
+ Responsable(s) :
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:padding="12dp">
+  <ScrollView android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:fillViewport="true" android:layout_marginEnd="12dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/step4" android:textSize="12sp" android:textColor="@color/ink" android:textStyle="bold" android:layout_marginBottom="10dp"/>
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/exercise_intro" android:textSize="21sp" android:textColor="@color/ink" android:textStyle="bold" android:layout_marginBottom="10dp"/>
+      <TextView android:id="@+id/summary" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/muted" android:layout_marginBottom="10dp"/>
+      <TextView android:id="@+id/progress" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textColor="@color/ink" android:textStyle="bold" android:layout_marginBottom="10dp"/>
+      <Button android:id="@+id/actions" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/exercise_actions" android:textAllCaps="false" android:minHeight="48dp"/>
+      <Button android:id="@+id/follow" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/follow" android:textAllCaps="false" android:minHeight="48dp"/>
+      <Button android:id="@+id/back" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/back" android:textAllCaps="false" android:minHeight="48dp"/>
+    </LinearLayout>
+  </ScrollView>
+  <ListView android:id="@+id/list" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/bg_card" android:dividerHeight="1dp" android:choiceMode="singleChoice"/>
+</LinearLayout>
