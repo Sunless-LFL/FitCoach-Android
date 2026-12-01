@@ -1,0 +1,65 @@
+# Vérification TP1 — parties 2 et 3
+
+Références : TP1-Android.pdf (3 pages) et fiche de conception Android `FitCoach_Livrable_1_EMSI_Final.pdf` (9 pages). Les points « implémenté » se rapportent au code source, pas à un résultat de test sur appareil.
+
+| Exigence | Emplacement | État |
+|---|---|---|
+| Projet Android Java/XML | Gradle, Manifest, 6 activités, layouts XML | Implémenté. Projet non généré par l'assistant « Empty Views Activity » ; structure alignée sur les exemples du cours (`AppCompatActivity`, dépendance AppCompat) |
+| En-têtes d'identification | Les 8 Java et 17 XML | Format du modèle du TP ; responsables selon la répartition de la fiche de conception (§ 6.1) |
+| Composants graphiques | TextView, EditText, Button, ImageView, RadioButton, CheckBox, Spinner, ListView | Implémenté |
+| Conteneurs | LinearLayout (portrait et paysage), ScrollView | Implémenté |
+| Données fictives, ArrayAdapter | DemoData (tableaux et collections), Profil (Spinner), Programmes, Séances, Exercices (ListView) | Implémenté |
+| Sélection, affichage et actualisation | Exercices (`notifyDataSetChanged`), Séances (`onResume`), Suivi | Implémenté |
+| Intent, extras et retour | BaseActivity (`next`, `extra`), six activités, bouton Retour, flèche de l'ActionBar | Implémenté |
+| Textes, couleurs, drawable, shape, thème | strings.xml, colors.xml, `bg_card.xml`, `ic_fitcoach.xml`, themes.xml (`Theme.AppCompat.Light`) | Implémenté |
+| ActionBar et menu d'options (2 actions) | BaseActivity, `menu_options.xml` (Accueil, À propos) | Implémenté |
+| PopupMenu et AlertDialog | ExercicesActivity, SuiviActivity, BaseActivity | Implémenté |
+| DatePickerDialog / TimePickerDialog | Rendez-vous et planification : fonctionnalités futures de la conception | Non applicable au prototype |
+| Cycle de vie et rotation | ExercicesActivity (Logcat, Bundle) | Implémenté, rotation à tester sur appareil |
+| APK et dépôt GitHub | Après compilation et recette | À réaliser |
+
+## Recette sur téléphone ou émulateur
+
+En tête du relevé, indiquer : date, testeur, modèle de l'appareil ou de l'émulateur, version Android / API et SHA-256 de l'APK testé.
+
+| ID | Manipulation | Critère d'acceptation | Résultat observé sur Android |
+|---|---|---|---|
+| T01 | Profil : Continuer avec un nom vide ou composé d'espaces | Erreur sur le champ ; aucune navigation | Non exécuté |
+| T02 | Nom Sara, Endurance, Débutant | Un seul programme : Course Départ | Non exécuté |
+| T03 | Cliquer sur Course Départ | Trois séances, dont Marche rapide | Non exécuté |
+| T04 | Ouvrir Marche rapide | Échauffement 5 min, Marche rapide 20 min, Retour au calme 5 min | Non exécuté |
+| T05 | Suivi : Valider sans cocher | Toast d'avertissement, pas de récapitulatif | Non exécuté |
+| T06 | Cocher, saisir un ressenti (ou le laisser vide) et Valider | Toast puis AlertDialog récapitulatif | Non exécuté |
+| T07 | Retour depuis chaque écran (bouton Retour, flèche de l'ActionBar, retour système) | Retour sans plantage ; profil conservé | Non exécuté |
+| T08 | Tester les neuf combinaisons objectif/niveau | Un programme correspondant à chaque choix | Non exécuté |
+| T09 | Cocher/décocher un exercice puis ouvrir Actions | Compteur et lignes rafraîchis ; actions et détails fonctionnels | Non exécuté |
+| T10 | Tourner l'écran dans Exercices après sélection et modification | État et compteur conservés ; messages FitCoachLifecycle dans Logcat | Non exécuté |
+| T11 | Tourner l'écran du profil et du suivi avant validation | Saisies conservées | Non exécuté |
+| T12 | Valider une séance puis revenir à la liste | Séance avec coche ; rouvrir affiche le ressenti enregistré | Non exécuté |
+| T13 | Modifier le ressenti puis valider / annuler la validation | Nouvelle valeur enregistrée / état retiré après confirmation | Non exécuté |
+| T14 | Menu À propos, Accueil confirmé, retour système | Boîte À propos affichée ; retour à l'accueil après confirmation | Non exécuté |
+| T15 | Mode avion (et Wi-Fi désactivé) après installation | Le prototype fonctionne hors ligne | Non exécuté |
+| T16 | Tourner l'écran dans Programmes puis dans Séances | Disposition paysage en deux colonnes ; liste, boutons et sélection fonctionnels ; aucun plantage | Non exécuté |
+| T17 | Tourner l'écran avec une boîte ouverte (À propos, Voir les détails, confirmation) puis avec le PopupMenu ouvert | Aucun plantage ; noter si la boîte se ferme (comportement attendu des dialogues non gérés) et l'éventuel message « WindowLeaked » dans Logcat | Non exécuté |
+| T18 | Menu Accueil depuis Séances ou Exercices, puis Annuler | La boîte se ferme ; l'écran courant et son état sont inchangés | Non exécuté |
+| T19 | Programmes : bouton « Modifier mon profil », changer d'objectif ou de niveau, Continuer | Retour au profil avec les saisies conservées ; nouveau programme correspondant au nouveau choix | Non exécuté |
+| T20 | Exercices, sans sélectionner de ligne : Actions → Marquer comme réalisé, puis Voir les détails | Toast « Sélectionnez un exercice dans la liste. » ; aucune modification ni boîte de détails | Non exécuté |
+
+**Bilan appareil : 0 exécuté sur 20.** Aucun APK n'a été généré ni installé. Compléter la dernière colonne avec le comportement réellement observé, le statut réussi/échoué et la preuve disponible (capture, extrait Logcat).
+
+**Points à observer après la migration vers AppCompat :** ActionBar verte avec le titre de chaque écran, flèche de retour (absente sur l'accueil), menu à trois points avec Accueil et À propos, couleurs des boutons, cases et boutons radio, présentation des AlertDialog. Le code et le thème ont été adaptés sans pouvoir être affichés sur un appareil.
+
+## Vérifications hors appareil (1er décembre 2026)
+
+| Vérification | Observation |
+|---|---|
+| Sauvegarde | Version du projet antérieure aux corrections conservée hors du dépôt, avec ses sommes SHA-256 |
+| Compilation Java | Les 8 fichiers Java compilés avec `javac --release 17 -Xlint:all -Werror` contre des substituts minimaux de l'API Android et d'AppCompat (signatures AppCompat contrôlées avec `javap` sur l'AAR officiel 1.7.0) et une classe `R` générée depuis les ressources, à identifiants non `final`. 0 erreur, 0 avertissement. Il ne s'agit pas d'une compilation Android (AAPT2, D8 et l'édition de liens des ressources n'ont pas été exécutés) |
+| Logique inchangée | Comparaison lexicale de l'ancien et du nouveau code : seules subsistent les différences voulues (AppCompat, accolades, variables locales, deux opérateurs ternaires réécrits en `if/else`, constante `TAG`, méthode `clearValidation` extraite) |
+| Modèle de données | 9 couples objectif/niveau, 9 programmes, 27 séances, 81 exercices ; sortie du contrôle identique avant et après modification |
+| Ressources | 17 XML bien formés ; toutes les références `R.string`, `R.id`, `R.layout`, `R.menu`, `R.array` résolues ; identifiants présents dans les layouts portrait et paysage ; aucune chaîne inutilisée |
+| En-têtes | 25 en-têtes conformes au modèle du TP (Projet, Fichier, Description, Responsable(s) avec une ligne par étudiant) |
+| AppCompat 1.7.0 | Métadonnées AAR : `minCompileSdk=34`, `minSdk=21`. Dépendances transitives compatibles avec compileSdk 35 et minSdk 23 |
+| Wrapper Gradle | JAR et distribution 8.9 conformes aux sommes publiées par Gradle ; `gradlew` et `gradlew.bat` identiques à la version officielle v8.9.0 (`gradlew.bat` en CRLF) |
+| Git | Dans un dépôt d'essai local : `gradlew` enregistré en mode 100755 avec fins de ligne LF, `gradlew.bat` extrait en CRLF |
+| Construction Android | Non réalisée sur ce poste (pas de SDK Android, installation exclue). Tentative antérieure : arrêt au téléchargement de Gradle (`UnknownHostException`), avant toute compilation |
