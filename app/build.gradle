@@ -14,3 +14,8 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 }
+
+dependencies {
+    // AppCompat : AppCompatActivity, ActionBar de compatibilité et AlertDialog, comme dans les exemples du cours
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+}
