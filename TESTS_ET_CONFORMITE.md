@@ -16,7 +16,7 @@ Références : TP1-Android.pdf (3 pages) et fiche de conception Android `FitCoac
 | PopupMenu et AlertDialog | ExercicesActivity, SuiviActivity, BaseActivity | Implémenté |
 | DatePickerDialog / TimePickerDialog | Rendez-vous et planification : fonctionnalités futures de la conception | Non applicable au prototype |
 | Cycle de vie et rotation | ExercicesActivity (Logcat, Bundle) | Implémenté, rotation à tester sur appareil |
-| APK et dépôt GitHub | Après compilation et recette | À réaliser |
+| APK et dépôt GitHub | APK debug compilé par GitHub Actions ; dépôt GitHub privé | Recette sur appareil, publication et remise à réaliser |
 
 ## Recette sur téléphone ou émulateur
 
@@ -45,7 +45,7 @@ En tête du relevé, indiquer : date, testeur, modèle de l'appareil ou de l'ém
 | T19 | Programmes : bouton « Modifier mon profil », changer d'objectif ou de niveau, Continuer | Retour au profil avec les saisies conservées ; nouveau programme correspondant au nouveau choix | Non exécuté |
 | T20 | Exercices, sans sélectionner de ligne : Actions → Marquer comme réalisé, puis Voir les détails | Toast « Sélectionnez un exercice dans la liste. » ; aucune modification ni boîte de détails | Non exécuté |
 
-**Bilan appareil : 0 exécuté sur 20.** Aucun APK n'a été généré ni installé. Compléter la dernière colonne avec le comportement réellement observé, le statut réussi/échoué et la preuve disponible (capture, extrait Logcat).
+**Bilan appareil : 0 exécuté sur 20.** Un APK debug a été compilé (voir ci-dessous) mais n'a encore été installé sur aucun appareil. Compléter la dernière colonne avec le comportement réellement observé, le statut réussi/échoué et la preuve disponible (capture, extrait Logcat).
 
 **Points à observer après la migration vers AppCompat :** ActionBar verte avec le titre de chaque écran, flèche de retour (absente sur l'accueil), menu à trois points avec Accueil et À propos, couleurs des boutons, cases et boutons radio, présentation des AlertDialog. Le code et le thème ont été adaptés sans pouvoir être affichés sur un appareil.
 
@@ -62,4 +62,16 @@ En tête du relevé, indiquer : date, testeur, modèle de l'appareil ou de l'ém
 | AppCompat 1.7.0 | Métadonnées AAR : `minCompileSdk=34`, `minSdk=21`. Dépendances transitives compatibles avec compileSdk 35 et minSdk 23 |
 | Wrapper Gradle | JAR et distribution 8.9 conformes aux sommes publiées par Gradle ; `gradlew` et `gradlew.bat` identiques à la version officielle v8.9.0 (`gradlew.bat` en CRLF) |
 | Git | Dans un dépôt d'essai local : `gradlew` enregistré en mode 100755 avec fins de ligne LF, `gradlew.bat` extrait en CRLF |
-| Construction Android | Non réalisée sur ce poste (pas de SDK Android, installation exclue). Tentative antérieure : arrêt au téléchargement de Gradle (`UnknownHostException`), avant toute compilation |
+| Construction Android | Non réalisée sur le poste de développement (pas de SDK Android, installation exclue) |
+
+## Compilation sur GitHub Actions (1er décembre 2026)
+
+| Exécution | Résultat |
+|---|---|
+| Run 46764697211 | Échec de `:app:checkDebugDuplicateClasses` : classe `kotlin.collections.jdk8.CollectionsJDK8Kt` présente dans `kotlin-stdlib` 1.8.22 et `kotlin-stdlib-jdk8` 1.6.21 (dépendances transitives d'AndroidX). Corrigé en important `kotlin-bom:1.8.22` |
+| Run 46765264394 | APK compilé. Android Lint : 2 erreurs `AppCompatResource` (`android:showAsAction` au lieu de `app:showAsAction` dans `menu_options.xml`), corrigées |
+| Run 46765939551 | **Succès.** Wrapper Gradle validé ; Gradle 8.9, JDK 17 (Temurin 17.0.21), SDK Platform 35, Build Tools 34.0.0 ; `:app:assembleDebug` réussi ; Android Lint : 0 erreur, 11 avertissements |
+
+APK debug issu du run 46765939551 : `FitCoach-debug.apk`, 3 310 447 octets, SHA-256 `b7f7301579870a1de6332fe5a8a41d9c35f0a44bc272f68a3844652b020b0bda`. Il est signé avec une clé de débogage générée par l'exécution GitHub Actions : un APK produit par une autre exécution aura une signature différente et nécessitera de désinstaller l'application avant de l'installer.
+
+Avertissements Lint conservés volontairement : `OldTargetApi` (targetSdk 34 maintenu), `GradleDependency` (AppCompat 1.7.0 retenu), `Typos` (« correspondant » est correct en français), `PluralsCandidate` (2), `DataExtractionRules`, `DisableBaselineAlignment` (3), `Autofill` (2). Aucun n'affecte le fonctionnement du prototype.
