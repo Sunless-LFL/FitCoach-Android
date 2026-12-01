@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!--
+ Projet : FitCoach
+ Fichier : activity_main.xml
+ Description : Interface graphique d'accueil
+ Responsable(s) :
+ - Benchagra Iyad
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+    <ImageView android:layout_width="88dp" android:layout_height="88dp" android:layout_gravity="center_horizontal" android:layout_marginTop="24dp" android:layout_marginBottom="24dp" android:src="@drawable/ic_fitcoach" android:contentDescription="@string/brand_desc"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app_name" android:textSize="34sp" android:textColor="@color/ink" android:textStyle="bold" android:layout_marginBottom="10dp" android:gravity="center"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/welcome" android:textSize="22sp" android:textColor="@color/ink" android:textStyle="bold" android:layout_marginBottom="10dp" android:gravity="center"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/intro" android:textSize="17sp" android:textColor="@color/muted" android:layout_marginBottom="10dp" android:gravity="center" android:paddingBottom="16dp"/>
+    <Button android:id="@+id/start" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/start" android:textAllCaps="false" android:minHeight="48dp"/>
+  </LinearLayout>
+</ScrollView>
