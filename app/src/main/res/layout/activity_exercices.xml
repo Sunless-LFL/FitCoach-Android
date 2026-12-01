@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!--
+ Projet : FitCoach
+ Fichier : activity_exercices.xml
+ Description : Interface de la liste des exercices et de leurs actions
+ Responsable(s) :
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="20dp">
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/step4" android:textSize="12sp" android:textColor="@color/ink" android:textStyle="bold" android:layout_marginBottom="10dp"/>
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/exercise_intro" android:textSize="21sp" android:textColor="@color/ink" android:textStyle="bold" android:layout_marginBottom="10dp"/>
+  <TextView android:id="@+id/summary" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/muted" android:layout_marginBottom="10dp"/>
+  <TextView android:id="@+id/progress" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textColor="@color/ink" android:textStyle="bold" android:layout_marginBottom="10dp"/>
+  <ListView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:background="@drawable/bg_card" android:dividerHeight="1dp" android:choiceMode="singleChoice"/>
+  <Button android:id="@+id/actions" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/exercise_actions" android:textAllCaps="false" android:minHeight="48dp"/>
+  <Button android:id="@+id/follow" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/follow" android:textAllCaps="false" android:minHeight="48dp"/>
+  <Button android:id="@+id/back" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/back" android:textAllCaps="false" android:minHeight="48dp"/>
+</LinearLayout>

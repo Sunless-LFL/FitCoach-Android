@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : FitCoach
+ Fichier : menu_exercise.xml
+ Description : Actions du PopupMenu des exercices
+ Responsable(s) :
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"><item android:id="@+id/action_done" android:title="@string/mark_done"/><item android:id="@+id/action_todo" android:title="@string/mark_todo"/><item android:id="@+id/action_details" android:title="@string/details"/><item android:id="@+id/action_reset" android:title="@string/reset_exercises"/></menu>
