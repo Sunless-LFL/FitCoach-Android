@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : FitCoach
+ Fichier : menu_options.xml
+ Description : Menu d'options de l'ActionBar (Accueil, À propos)
+ Responsable(s) :
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"><item android:id="@+id/action_home" android:title="@string/home" android:showAsAction="never"/><item android:id="@+id/action_about" android:title="@string/about" android:showAsAction="never"/></menu>
