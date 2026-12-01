@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : FitCoach
+ Fichier : themes.xml
+ Description : Thème AppCompat commun et couleurs de l'ActionBar
+ Responsable(s) :
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<resources>
+    <!-- Équivalent AppCompat de Theme.Material.Light : ActionBar claire, mêmes couleurs -->
+    <style name="Theme.FitCoach" parent="Theme.AppCompat.Light">
+        <!-- ActionBar, barre d'état et composants (attributs AppCompat, sans préfixe android:) -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorAccent">@color/accent</item>
+        <!-- Fond des écrans, barre de navigation et police -->
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:navigationBarColor">@color/primary_dark</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

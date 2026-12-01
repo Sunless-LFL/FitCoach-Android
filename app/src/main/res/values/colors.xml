@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : FitCoach
+ Fichier : colors.xml
+ Description : Palette FitCoach
+ Responsable(s) :
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<resources>
+    <color name="primary">#146C5A</color><color name="primary_dark">#0D473B</color><color name="accent">#137A67</color>
+    <color name="background">#F4F8F6</color><color name="surface">#FFFFFF</color><color name="ink">#17362E</color><color name="muted">#526B63</color><color name="border">#D4E2DC</color>
+</resources>
