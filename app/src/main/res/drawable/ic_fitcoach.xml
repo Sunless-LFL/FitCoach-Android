@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : FitCoach
+ Fichier : ic_fitcoach.xml
+ Description : Icône vectorielle haltère
+ Responsable(s) :
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96"><path android:fillColor="#146C5A" android:pathData="M48,0 A48,48 0,1 1,48 96 A48,48 0,1 1,48 0"/><path android:fillColor="#FFFFFF" android:pathData="M19,42 L25,42 L25,30 L35,30 L35,43 L61,43 L61,30 L71,30 L71,42 L77,42 L77,54 L71,54 L71,66 L61,66 L61,53 L35,53 L35,66 L25,66 L25,54 L19,54 Z"/></vector>
