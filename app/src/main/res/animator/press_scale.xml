@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : FitCoach
+ Fichier : press_scale.xml
+ Description : Effet d'enfoncement des boutons
+ Responsable(s) :
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true"><objectAnimator android:propertyName="scaleX" android:valueTo="0.97" android:duration="90" android:valueType="floatType" /></item>
+    <item><objectAnimator android:propertyName="scaleX" android:valueTo="1" android:duration="120" android:valueType="floatType" /></item>
+</selector>

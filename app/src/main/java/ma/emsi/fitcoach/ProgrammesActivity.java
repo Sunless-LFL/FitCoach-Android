@@ -10,7 +10,6 @@ package ma.emsi.fitcoach;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.TextView;
 
@@ -18,6 +17,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ProgrammesActivity extends BaseActivity {
+
+    private static final int[] WEEK_TIPS = {R.string.week_0, R.string.week_1, R.string.week_2};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,17 +30,29 @@ public class ProgrammesActivity extends BaseActivity {
             return;
         }
 
+        int goal = getIntent().getIntExtra("GOAL_INDEX", -1);
+        int level = getIntent().getIntExtra("LEVEL_INDEX", -1);
+        paintHeader(goal, savedInstanceState == null);
+
         // Rappel du profil reçu avec getStringExtra()
         TextView summary = findViewById(R.id.summary);
         summary.setText(getString(R.string.profile_summary, extra(NOM), extra(OBJECTIF), extra(NIVEAU)));
 
+        // Conseil d'organisation de la semaine selon l'objectif
+        if (goal >= 0 && goal < WEEK_TIPS.length) {
+            ((TextView) findViewById(R.id.tip)).setText(WEEK_TIPS[goal]);
+        }
+
         // Filtrage des programmes selon l'objectif et le niveau choisis
-        List<DemoData.Program> result = DemoData.filter(
-                getIntent().getIntExtra("GOAL_INDEX", -1),
-                getIntent().getIntExtra("LEVEL_INDEX", -1));
-        ArrayList<String> labels = new ArrayList<>();
+        List<DemoData.Program> result = DemoData.filter(goal, level);
+        ArrayList<WorkoutAdapter.Row> labels = new ArrayList<>();
         for (DemoData.Program p : result) {
-            labels.add(getString(p.name));
+            WorkoutAdapter.Row row = new WorkoutAdapter.Row(getString(p.name),
+                    getString(R.string.plan_meta, extra(NIVEAU)), getString(p.description),
+                    WorkoutAdapter.iconForGoal(p.goal), WorkoutAdapter.colorForGoal(this, p.goal));
+            labels.add(row.chips(
+                    getString(R.string.plan_week, DemoData.time(this, p.minutes() * 60)),
+                    getString(R.string.plan_sessions, p.sessions.size())));
         }
 
         TextView count = findViewById(R.id.count);
@@ -51,7 +64,7 @@ public class ProgrammesActivity extends BaseActivity {
 
         // Affichage de la liste avec un ArrayAdapter
         ListView list = findViewById(R.id.list);
-        list.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, labels));
+        list.setAdapter(new WorkoutAdapter(this, labels));
 
         // Sélection d'un programme : ouverture de ses séances
         list.setOnItemClickListener((parent, view, pos, id) -> {

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : FitCoach
+ Fichier : bg_row.xml
+ Description : Carte de liste avec état sélectionné
+ Responsable(s) :
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true">
+        <shape><solid android:color="@color/surface" /><corners android:radius="22dp" /><stroke android:width="2dp" android:color="@color/volt" /></shape>
+    </item>
+    <item android:drawable="@drawable/bg_card" />
+</selector>

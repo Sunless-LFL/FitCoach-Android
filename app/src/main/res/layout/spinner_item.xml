@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : FitCoach
+ Fichier : spinner_item.xml
+ Description : Objectif affiché dans le Spinner
+ Responsable(s) :
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/text1" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="54dp" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="44dp" android:textColor="@color/ink" android:textSize="16sp" android:singleLine="true" android:ellipsize="end" />

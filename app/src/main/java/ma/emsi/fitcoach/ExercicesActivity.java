@@ -8,12 +8,15 @@
 */
 package ma.emsi.fitcoach;
 
+import android.animation.ObjectAnimator;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
-import android.widget.ArrayAdapter;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.OvershootInterpolator;
 import android.widget.ListView;
 import android.widget.PopupMenu;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -24,11 +27,12 @@ import java.util.ArrayList;
 public class ExercicesActivity extends BaseActivity {
 
     private static final String TAG = "FitCoachLifecycle";
+    private static final int METER_SCALE = 100; // progression fluide de la barre
 
     private DemoData.Session session;
     private DemoData.Record record;
-    private ArrayAdapter<String> adapter;
-    private final ArrayList<String> labels = new ArrayList<>();
+    private WorkoutAdapter adapter;
+    private final ArrayList<WorkoutAdapter.Row> labels = new ArrayList<>();
     private int selected = -1; // position de l'exercice sélectionné
 
     @Override
@@ -48,6 +52,7 @@ public class ExercicesActivity extends BaseActivity {
             finish();
             return;
         }
+        paintHeader(DemoData.program(pid).goal, savedInstanceState == null);
         record = DemoData.record(extra(NOM), pid, sid);
 
         // Restauration après rotation : sélection et exercices réalisés
@@ -62,28 +67,38 @@ public class ExercicesActivity extends BaseActivity {
             }
         }
 
-        TextView summary = findViewById(R.id.summary);
-        summary.setText(getString(R.string.exercise_summary, extra(PROGRAMME), extra(SEANCE)));
+        // En-tête : séance, durée, nombre d'exercices et de séries
+        ((TextView) findViewById(R.id.session_label)).setText(
+                getString(R.string.session_badge, sid + 1, getString(session.difficulty)));
+        ((TextView) findViewById(R.id.summary)).setText(extra(SEANCE));
+        ((TextView) findViewById(R.id.stat_time)).setText(getString(R.string.stat_minutes, session.minutes()));
+        ((TextView) findViewById(R.id.stat_count)).setText(String.valueOf(session.exercises.length));
+        ((TextView) findViewById(R.id.stat_sets)).setText(String.valueOf(session.totalSets()));
 
         // Liste à choix unique alimentée par un ArrayAdapter
         ListView list = findViewById(R.id.list);
-        adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_single_choice, labels);
+        adapter = new WorkoutAdapter(this, R.layout.row_exercise, labels);
         list.setAdapter(adapter);
-        refresh();
+        refresh(false);
 
         // Clic court : sélectionne l'exercice et inverse son état réalisé / à faire
         list.setOnItemClickListener((parent, view, pos, id) -> {
             selected = pos;
-            if (!record.done.add(pos)) {
+            boolean nowDone = record.done.add(pos);
+            if (!nowDone) {
                 record.done.remove(pos);
             }
-            refresh();
+            refresh(true);
+            pop(view.findViewById(R.id.row_end));
+            if (nowDone && record.done.size() == session.exercises.length) {
+                Toast.makeText(this, R.string.session_complete, Toast.LENGTH_SHORT).show();
+            }
         });
 
         // Appui long : sélectionne l'exercice et ouvre le PopupMenu
         list.setOnItemLongClickListener((parent, view, pos, id) -> {
             selected = pos;
-            refresh();
+            refresh(false);
             showActions(view);
             return true;
         });
@@ -92,15 +107,33 @@ public class ExercicesActivity extends BaseActivity {
         findViewById(R.id.follow).setOnClickListener(v -> startActivity(next(SuiviActivity.class)));
     }
 
-    // Reconstruit les libellés, la sélection et le compteur, puis notifie l'adaptateur
-    private void refresh() {
+    // Petite animation de rebond sur l'indicateur coché
+    private static void pop(View v) {
+        if (v == null) {
+            return;
+        }
+        v.setScaleX(0.6f);
+        v.setScaleY(0.6f);
+        v.animate().scaleX(1f).scaleY(1f).setDuration(260).setInterpolator(new OvershootInterpolator(3f)).start();
+    }
+
+    // Reconstruit les cartes, la sélection et le compteur, puis notifie l'adaptateur
+    private void refresh(boolean animateMeter) {
         if (adapter == null) {
             return;
         }
         labels.clear();
         for (int i = 0; i < session.exercises.length; i++) {
-            int format = record.done.contains(i) ? R.string.exercise_done : R.string.exercise_todo;
-            labels.add(getString(format, getString(session.exercises[i])));
+            DemoData.Move move = session.exercises[i];
+            boolean done = record.done.contains(i);
+            String meta = getString(R.string.move_meta, i + 1, getString(move.typeLabel()),
+                    getString(done ? R.string.move_state_done : R.string.move_state_todo));
+            WorkoutAdapter.Row row = new WorkoutAdapter.Row(getString(move.name), meta, getString(move.cue),
+                    WorkoutAdapter.iconForType(move.type), WorkoutAdapter.colorForType(this, move.type));
+            row.dose = move.dose(this);
+            row.chips(move.restLabel(this), getString(R.string.duration_chip, move.minutes()));
+            row.end = done ? R.drawable.ic_check_circle : R.drawable.ic_empty_circle;
+            labels.add(row);
         }
         adapter.notifyDataSetChanged();
 
@@ -110,8 +143,20 @@ public class ExercicesActivity extends BaseActivity {
             list.setItemChecked(selected, true);
         }
 
+        int total = session.exercises.length;
+        int done = record.done.size();
+        ProgressBar meter = findViewById(R.id.meter);
+        meter.setMax(total * METER_SCALE);
+        if (animateMeter) {
+            ObjectAnimator anim = ObjectAnimator.ofInt(meter, "progress", done * METER_SCALE);
+            anim.setDuration(350);
+            anim.setInterpolator(new DecelerateInterpolator());
+            anim.start();
+        } else {
+            meter.setProgress(done * METER_SCALE);
+        }
         TextView progress = findViewById(R.id.progress);
-        progress.setText(getString(R.string.exercise_progress, record.done.size(), session.exercises.length));
+        progress.setText(getString(R.string.exercise_progress, done, total));
     }
 
     // PopupMenu associé au bouton « Actions » ou à une ligne de la liste
@@ -129,7 +174,7 @@ public class ExercicesActivity extends BaseActivity {
                         .setNegativeButton(R.string.cancel, null)
                         .setPositiveButton(R.string.confirm, (d, w) -> {
                             record.done.clear();
-                            refresh();
+                            refresh(true);
                         })
                         .show();
                 return true;
@@ -146,16 +191,18 @@ public class ExercicesActivity extends BaseActivity {
             } else if (id == R.id.action_todo) {
                 record.done.remove(selected);
             } else if (id == R.id.action_details) {
+                // Fiche technique : consigne, prescription complète et conseil du coach
+                DemoData.Move move = session.exercises[selected];
                 new AlertDialog.Builder(this)
-                        .setTitle(R.string.details)
-                        .setMessage(getString(R.string.exercise_info,
-                                getString(session.exercises[selected]), extra(SEANCE)))
+                        .setTitle(getString(move.name))
+                        .setMessage(getString(R.string.details_cue, getString(move.cue),
+                                move.prescription(this), getString(move.tip())))
                         .setPositiveButton(R.string.ok, null)
                         .show();
             } else {
                 return false;
             }
-            refresh();
+            refresh(true);
             return true;
         });
         popup.show();
@@ -186,7 +233,7 @@ public class ExercicesActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        refresh();
+        refresh(false);
         Log.d(TAG, "Exercices onResume");
     }
 

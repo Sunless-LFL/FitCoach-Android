@@ -7,4 +7,7 @@
  - Hajmi Aya
  - Moussaid Sara
 -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96"><path android:fillColor="#146C5A" android:pathData="M48,0 A48,48 0,1 1,48 96 A48,48 0,1 1,48 0"/><path android:fillColor="#FFFFFF" android:pathData="M19,42 L25,42 L25,30 L35,30 L35,43 L61,43 L61,30 L71,30 L71,42 L77,42 L77,54 L71,54 L71,66 L61,66 L61,53 L35,53 L35,66 L25,66 L25,54 L19,54 Z"/></vector>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <path android:pathData="M0,0h48v48H0z" android:fillColor="@color/background" />
+    <path android:pathData="M27,6L12,27h10l-3,15l17,-23H25z" android:fillColor="@color/volt" />
+</vector>

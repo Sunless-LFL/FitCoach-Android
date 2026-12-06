@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : FitCoach
+ Fichier : bg_chip.xml
+ Description : Pastille d'information (séries, repos, durée)
+ Responsable(s) :
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/surface_alt" />
+    <corners android:radius="10dp" />
+</shape>

@@ -25,20 +25,101 @@ L'initialisation du projet, l'écran d'accueil, les tests finaux et la livraison
 
 ## Fonctionnalités
 
-- **Accueil** : présentation de l'application et accès au parcours.
-- **Profil** : saisie du nom (obligatoire, contrôlé), choix de l'objectif dans un `Spinner` (Perte de poids, Prise de masse, Endurance) et du niveau avec des `RadioButton` (Débutant, Intermédiaire, Avancé).
-- **Programmes** : filtrage des neuf programmes fictifs (3 objectifs × 3 niveaux) et affichage du programme adapté dans une `ListView`.
-- **Séances** : trois séances par programme, marquées ✓ lorsqu'elles sont validées ; la liste est actualisée au retour du suivi.
-- **Exercices** : trois exercices par séance. Un clic sélectionne l'exercice et bascule son état réalisé / à faire ; un appui long ou le bouton « Actions » ouvre un `PopupMenu` (marquer réalisé, marquer à faire, voir les détails, réinitialiser avec confirmation). Compteur de progression mis à jour à chaque modification.
-- **Suivi** : case « Séance réalisée », ressenti facultatif, validation avec récapitulatif dans un `AlertDialog`, annulation de la validation après confirmation.
-- **ActionBar** : titre de chaque écran, flèche de retour et menu d'options « Accueil » (avec confirmation) et « À propos ».
-- **Orientation** : variantes paysage pour Programmes, Séances et Exercices ; état conservé lors de la rotation.
+| Écran | Contenu |
+|---|---|
+| **Accueil** | Carte de présentation animée, chiffres clés du catalogue (9 programmes, 27 séances, 62 exercices) et les trois objectifs. |
+| **Profil** | Prénom obligatoire (message d'erreur si vide), objectif dans un `Spinner` (Perte de poids, Prise de masse, Endurance), niveau avec trois `RadioButton` présentés en cartes (Débutant, Intermédiaire, Avancé). |
+| **Programmes** | Filtrage objectif × niveau et affichage du programme adapté dans une `ListView` : description, durée hebdomadaire, nombre de séances et semaine type conseillée. Bouton « Modifier le profil ». |
+| **Séances** | Trois séances par programme avec durée, nombre d'exercices et niveau ; progression de la semaine ; une séance validée passe en vert au retour du bilan (`onResume`). |
+| **Exercices** | 7 à 10 exercices par séance. Chaque carte affiche la famille (échauffement, renforcement, cardio, gainage, mobilité, course), la prescription (`3 × 12 rép.`, `8 × 20 s`, `… / côté`), le repos, la durée estimée et la consigne technique. Un clic coche l'exercice ; un appui long ou le bouton « Actions » ouvre un `PopupMenu` (marquer réalisé / à faire, fiche complète avec conseil du coach, réinitialisation confirmée). Barre de progression animée. État conservé lors de la rotation. |
+| **Bilan** | Exercices cochés et durée de la séance, case « Séance réalisée », ressenti facultatif, récapitulatif dans un `AlertDialog`, annulation de la validation après confirmation. |
+| **Tous les écrans** | ActionBar avec titre et flèche de retour, menu d'options « Accueil » (avec confirmation) et « À propos », bouton « Retour », variantes paysage pour Programmes, Séances et Exercices. |
 
-Au total : 9 programmes, 27 séances et 81 exercices fictifs. Les données de suivi restent en mémoire ; la base de données, les traitements asynchrones et les API Android feront l'objet des TP suivants.
+### Contenu d'entraînement
+
+9 programmes (3 objectifs × 3 niveaux), 27 séances et 216 exercices prescrits, tirés d'une bibliothèque de 62 exercices. Chaque exercice porte une consigne technique, un nombre de séries, des répétitions ou une durée d'effort, un temps de repos et un conseil propre à sa famille. La durée d'une séance est calculée à partir de ces valeurs (3 s par répétition) : de 16 min (mobilité) à 98 min (sortie longue semi-marathon).
+
+| Objectif | Débutant | Intermédiaire | Avancé |
+|---|---|---|---|
+| Perte de poids | Brûle-graisse Découverte | Cardio Intensif | HIIT Performance |
+| Prise de masse | Force Initiale | Hypertrophie Split | Power Building |
+| Endurance | Course Départ | Fond 10 km | Semi-Marathon |
+
+Les données sont fictives et conservées en mémoire ; la base de données, les traitements asynchrones et les API Android feront l'objet des TP suivants.
 
 ## Captures d'écran
 
-Les captures seront ajoutées après l'exécution de l'application sur un appareil Android.
+Captures réalisées sur l'émulateur Android 11 de GitHub Actions avec l'APK publié.
+
+| Accueil | Profil | Programme | Séances |
+|---|---|---|---|
+| ![Accueil](docs/captures/01-accueil.png) | ![Profil](docs/captures/02-profil.png) | ![Programme](docs/captures/03-programme.png) | ![Séances](docs/captures/04-seances.png) |
+
+| Exercices | Fiche technique | Bilan | Prise de masse |
+|---|---|---|---|
+| ![Exercices](docs/captures/05-circuit.png) | ![Fiche technique](docs/captures/07-technique.png) | ![Bilan](docs/captures/08-bilan.png) | ![Prise de masse](docs/captures/09-masse-circuit.png) |
+
+| Exercices en paysage | Séances Endurance en paysage |
+|---|---|
+| ![Exercices en paysage](docs/captures/06-circuit-paysage.png) | ![Séances en paysage](docs/captures/10-endurance-seances-paysage.png) |
+
+## Design
+
+Thème sombre AppCompat avec des accents vifs : jaune « volt » pour les actions principales ; dégradés orange-rose (Perte de poids), violet-bleu (Prise de masse) et cyan-vert (Endurance) pour les en-têtes ; une couleur et une icône vectorielle par famille d'exercice. Cartes arrondies, pastilles d'information, boîtes de dialogue et menus assortis. Toutes les couleurs sont centralisées dans `colors.xml`.
+
+Animations : transitions entre écrans, apparition en cascade des listes, en-têtes animés, rebond de la coche, progression animée et effet d'enfoncement des boutons.
+
+## Installer l'application
+
+### Depuis la release (recommandé)
+
+1. Télécharger [`FitCoach-debug.apk`](https://github.com/Sunless-LFL/FitCoach-Android/releases/download/tp1-v1.1/FitCoach-debug.apk) depuis la [release TP1 v1.1](https://github.com/Sunless-LFL/FitCoach-Android/releases/tag/tp1-v1.1) (le dépôt étant privé, une session GitHub autorisée est nécessaire).
+2. Sur le téléphone (Android 6.0 ou plus), autoriser l'installation d'applications de sources inconnues, puis ouvrir l'APK.
+3. Ou, avec un appareil relié en débogage USB : `adb install -r FitCoach-debug.apk`.
+
+La somme SHA-256 de l'APK est publiée à côté (`FitCoach-debug.apk.sha256`). La release contient aussi `FitCoach-EMSI-Submission.zip` : projet Android complet, APK, et dossier `recette/` (journal de tests et captures).
+
+L'APK est signé avec une clé de débogage générée par GitHub Actions : désinstaller une version antérieure obtenue d'une autre compilation avant de l'installer.
+
+### Compiler depuis les sources
+
+Android Studio (JDK 17 ou plus récent) : ouvrir le dossier racine, laisser Gradle synchroniser, puis **Build → Generate APK(s)** ou lancer sur un appareil API 23+.
+
+En ligne de commande :
+
+```bash
+./gradlew :app:assembleDebug        # macOS / Linux
+.\gradlew.bat :app:assembleDebug    # Windows
+```
+
+L'APK est produit dans `app/build/outputs/apk/debug/app-debug.apk`.
+
+## Architecture technique
+
+```
+MainActivity ──► ProfilActivity ──► ProgrammesActivity ──► SeancesActivity ──► ExercicesActivity ──► SuiviActivity
+  (accueil)      (nom, objectif,     (filtrage +            (liste des          (PopupMenu,           (validation,
+                  niveau)             ArrayAdapter)          séances)            cycle de vie)          ressenti)
+```
+
+- **`BaseActivity`** (dérivée d'`AppCompatActivity`) : classe mère des six écrans. Elle configure l'ActionBar, gère le menu d'options et ses `AlertDialog`, le bouton Retour, la couleur animée de l'en-tête selon l'objectif et la transmission des données : chaque `Intent` explicite recopie les extras reçus (`NOM`, `OBJECTIF`, `NIVEAU`, `PROGRAMME`, `SEANCE` et les indices).
+- **`DemoData`** : bibliothèque d'exercices et programmes construits avec des tableaux et des collections Java ; chaque exercice prescrit porte ses séries, répétitions ou durée, son repos et sa famille. Filtrage par objectif et niveau, calcul des durées, suivi des séances en mémoire.
+- **`WorkoutAdapter`** (dérivé d'`ArrayAdapter`) : alimente les trois `ListView` avec deux dispositions de carte (`row_workout` pour programmes et séances, `row_exercise` pour les exercices) ; actualisé avec `notifyDataSetChanged()`. Le `Spinner` des objectifs utilise un `ArrayAdapter` créé depuis `R.array.goals`.
+- **Cycle de vie** : `ExercicesActivity` redéfinit `onStart`, `onResume`, `onPause`, `onStop` et `onDestroy` (tag Logcat `FitCoachLifecycle`) et sauvegarde son état dans `onSaveInstanceState`.
+
+```
+app/src/main/
+├── AndroidManifest.xml
+├── java/ma/emsi/fitcoach/   BaseActivity, MainActivity, ProfilActivity, ProgrammesActivity,
+│                            SeancesActivity, ExercicesActivity, SuiviActivity, DemoData, WorkoutAdapter
+└── res/
+    ├── layout/              six écrans en portrait, cartes de liste, éléments du Spinner
+    ├── layout-land/         Programmes, Séances, Exercices en paysage
+    ├── menu/                menu d'options et PopupMenu
+    ├── drawable/            icônes vectorielles, dégradés, formes (cartes, pastilles, champs)
+    ├── anim/, animator/     transitions d'écran, cascade des listes, effet des boutons
+    └── values/              textes (français), couleurs, thème
+```
 
 ## Stack technique
 
@@ -50,65 +131,16 @@ Les captures seront ajoutées après l'exécution de l'application sur un appare
 | Android Gradle Plugin | 8.7.3 |
 | Gradle (wrapper) | 8.9 |
 | compileSdk / targetSdk / minSdk | 35 / 34 / 23 (Android 6.0 et plus) |
-| Intégration continue | GitHub Actions (APK debug) |
+| Intégration continue | GitHub Actions |
 
-## Architecture
+## Intégration continue et tests
 
-```
-MainActivity ──► ProfilActivity ──► ProgrammesActivity ──► SeancesActivity ──► ExercicesActivity ──► SuiviActivity
-  (accueil)      (nom, objectif,     (filtrage +            (liste des          (PopupMenu,           (validation,
-                  niveau)             ArrayAdapter)          séances)            cycle de vie)          ressenti)
-```
+Le workflow [Android CI](.github/workflows/android-build.yml) valide le wrapper Gradle, compile l'APK debug (JDK 17, SDK Platform 35), exécute Android Lint, puis installe l'APK sur un émulateur Android 11 et lance la recette automatisée [`docs/android_smoke.py`](docs/android_smoke.py) :
 
-- **`BaseActivity`** (dérivée d'`AppCompatActivity`) : classe mère des six écrans. Elle configure l'ActionBar, gère le menu d'options et ses `AlertDialog`, le bouton Retour et la transmission des données : chaque `Intent` explicite recopie les extras reçus (`NOM`, `OBJECTIF`, `NIVEAU`, `PROGRAMME`, `SEANCE` et les indices).
-- **`DemoData`** : données fictives construites avec des tableaux et des collections Java, filtrage par objectif et niveau, suivi des séances en mémoire.
-- **Adaptateurs** : `ArrayAdapter` pour le `Spinner` des objectifs et les trois `ListView`, actualisés avec `notifyDataSetChanged()`.
-- **Cycle de vie** : `ExercicesActivity` redéfinit `onStart`, `onResume`, `onPause`, `onStop` et `onDestroy` (tag Logcat `FitCoachLifecycle`) et sauvegarde son état dans `onSaveInstanceState`.
+- parcours complet Perte de poids / Débutant : profil vide refusé, programme, séances, exercices, rotation, fiche technique, remise à zéro (annulée puis confirmée), bilan avec ressenti, retour à la liste, annulation de la validation ;
+- profils Prise de masse / Avancé et Endurance / Intermédiaire : chaque séance ouverte compte entre 6 et 10 exercices, listes vérifiées en paysage ;
+- absence de crash `AndroidRuntime` et présence des cinq rappels du cycle de vie.
 
-```
-app/src/main/
-├── AndroidManifest.xml
-├── java/ma/emsi/fitcoach/   BaseActivity, MainActivity, ProfilActivity, ProgrammesActivity,
-│                            SeancesActivity, ExercicesActivity, SuiviActivity, DemoData
-└── res/
-    ├── layout/              six écrans en portrait
-    ├── layout-land/         Programmes, Séances, Exercices en paysage
-    ├── menu/                menu d'options et PopupMenu
-    ├── drawable/            icône vectorielle et forme de carte
-    └── values/              textes, couleurs, thème
-```
+Le workflow assemble ensuite le dossier de remise (sources de la version compilée, APK, somme SHA-256, journal et captures). Sur `main`, il publie la release `tp1-v1.1`.
 
-## Compiler et installer
-
-### Android Studio
-
-1. Cloner le dépôt et ouvrir le dossier racine dans Android Studio (JDK 17 ou plus récent).
-2. Laisser la synchronisation Gradle télécharger Gradle 8.9, AGP 8.7.3, le SDK Platform 35 et AppCompat.
-3. **Build → Generate Bundle(s) / APK(s) → Generate APK(s)**, ou lancer l'application sur un appareil ou un émulateur API 23+.
-
-### Ligne de commande
-
-```bash
-./gradlew :app:assembleDebug        # macOS / Linux
-.\gradlew.bat :app:assembleDebug    # Windows
-```
-
-L'APK est produit dans `app/build/outputs/apk/debug/app-debug.apk`. Installation sur un appareil relié en débogage USB :
-
-```bash
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-```
-
-### Intégration continue
-
-Le workflow [Android CI](.github/workflows/android-build.yml) valide le wrapper Gradle, compile l'APK debug avec JDK 17 et le SDK Platform 35, exécute Android Lint à titre informatif et publie l'APK avec sa somme SHA-256 comme artefact du workflow.
-
-## Télécharger l'APK
-
-En attendant la publication d'une release, l'APK de chaque compilation réussie est disponible dans l'onglet **Actions** du dépôt : ouvrir la dernière exécution réussie du workflow *Android CI* et télécharger l'artefact **FitCoach-debug-apk** (APK et fichier `.sha256`). Sur le téléphone, autoriser l'installation d'applications provenant de sources inconnues pour installer cet APK de débogage.
-
-Après la recette sur appareil, l'APK testé sera ajouté au dossier `apk/` et publié dans une release GitHub.
-
-## Tests et conformité
-
-Le fichier [TESTS_ET_CONFORMITE.md](TESTS_ET_CONFORMITE.md) détaille la conformité au TP1 et les **20 scénarios de recette** (T01–T20) à exécuter sur un appareil ou un émulateur. Les résultats y sont consignés au fur et à mesure ; un scénario non exécuté reste marqué comme tel.
+Le fichier [TESTS_ET_CONFORMITE.md](TESTS_ET_CONFORMITE.md) détaille la conformité au TP1 et les résultats.

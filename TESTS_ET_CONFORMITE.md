@@ -5,20 +5,36 @@ Références : TP1-Android.pdf (3 pages) et fiche de conception Android `FitCoac
 | Exigence | Emplacement | État |
 |---|---|---|
 | Projet Android Java/XML | Gradle, Manifest, 6 activités, layouts XML | Implémenté. Projet non généré par l'assistant « Empty Views Activity » ; structure alignée sur les exemples du cours (`AppCompatActivity`, dépendance AppCompat) |
-| En-têtes d'identification | Les 8 Java et 17 XML | Format du modèle du TP ; responsables selon la répartition de la fiche de conception (§ 6.1) |
+| En-têtes d'identification | Les 9 Java et 59 XML | Format du modèle du TP ; responsables selon la répartition de la fiche de conception (§ 6.1) |
 | Composants graphiques | TextView, EditText, Button, ImageView, RadioButton, CheckBox, Spinner, ListView | Implémenté |
 | Conteneurs | LinearLayout (portrait et paysage), ScrollView | Implémenté |
 | Données fictives, ArrayAdapter | DemoData (tableaux et collections), Profil (Spinner), Programmes, Séances, Exercices (ListView) | Implémenté |
 | Sélection, affichage et actualisation | Exercices (`notifyDataSetChanged`), Séances (`onResume`), Suivi | Implémenté |
 | Intent, extras et retour | BaseActivity (`next`, `extra`), six activités, bouton Retour, flèche de l'ActionBar | Implémenté |
-| Textes, couleurs, drawable, shape, thème | strings.xml, colors.xml, `bg_card.xml`, `ic_fitcoach.xml`, themes.xml (`Theme.AppCompat.Light`) | Implémenté |
+| Textes, couleurs, drawable, shape, thème | strings.xml (interface en français), colors.xml (toutes les couleurs centralisées), formes et dégradés (`bg_card.xml`, `bg_goal_*.xml`…), icônes vectorielles, animations, themes.xml (`Theme.AppCompat`, sombre) | Implémenté |
 | ActionBar et menu d'options (2 actions) | BaseActivity, `menu_options.xml` (Accueil, À propos) | Implémenté |
 | PopupMenu et AlertDialog | ExercicesActivity, SuiviActivity, BaseActivity | Implémenté |
 | DatePickerDialog / TimePickerDialog | Rendez-vous et planification : fonctionnalités futures de la conception | Non applicable au prototype |
 | Cycle de vie et rotation | ExercicesActivity (Logcat, Bundle) | Implémenté, rotation à tester sur appareil |
-| APK et dépôt GitHub | APK debug compilé par GitHub Actions ; dépôt GitHub privé | Recette sur appareil, publication et remise à réaliser |
+| APK et dépôt GitHub | APK debug compilé et testé sur émulateur par GitHub Actions ; dépôt GitHub privé ; release `tp1-v1.1` | Implémenté ; recette automatisée réussie, version validée manuellement sur Appetize.io (Pixel 7, Android 13) |
 
-## Recette sur téléphone ou émulateur
+## Recette de la version 1.1
+
+Le workflow exécute le parcours sur un émulateur Android 11. Les résultats effectivement observés sont enregistrés dans recette/checks.txt avec les captures et les traces de cycle de vie. La grille ci-dessous est le relevé historique de la version 1.0.
+
+## Refonte graphique et programmes réalistes (6 décembre 2026)
+
+| Vérification | Observation |
+|---|---|
+| Exigences du TP conservées | Java et XML uniquement ; six `Activity` dérivées d'`AppCompatActivity` ; `Intent` explicites avec extras ; `ListView` alimentées par `WorkoutAdapter` (dérivé d'`ArrayAdapter`) et `Spinner` alimenté par `ArrayAdapter` ; ActionBar, menu d'options, `PopupMenu`, `AlertDialog`, cycle de vie et rotation inchangés |
+| Interface en français | Tous les textes dans `strings.xml` |
+| En-têtes | Les en-têtes existants sont identiques octet pour octet à la version précédente ; chaque nouveau fichier porte un en-tête au même format, attribué selon `docs/RESPONSABILITES.md` |
+| Contenu | 27 séances de 7 à 10 exercices (216 au total, 62 exercices différents), chacun avec consigne, séries, répétitions ou durée, repos, durée estimée et conseil |
+| Recette automatisée (émulateur Android 11, GitHub Actions) | Parcours complet Perte de poids / Débutant (profil vide refusé, programme, séances, 9 exercices, rotation, fiche technique, remise à zéro, bilan, annulation de la validation), puis Prise de masse / Avancé et Endurance / Intermédiaire : chaque séance ouverte compte entre 6 et 10 exercices, listes en paysage vérifiées, aucun crash `AndroidRuntime`, cinq rappels du cycle de vie observés |
+| Preuves | Dossier `recette/` du ZIP de remise : `checks.txt`, `lifecycle.txt` et 14 captures portrait et paysage |
+| Android Lint | 0 erreur |
+
+## Grille de référence initiale
 
 En tête du relevé, indiquer : date, testeur, modèle de l'appareil ou de l'émulateur, version Android / API et SHA-256 de l'APK testé.
 
@@ -27,7 +43,7 @@ En tête du relevé, indiquer : date, testeur, modèle de l'appareil ou de l'ém
 | T01 | Profil : Continuer avec un nom vide ou composé d'espaces | Erreur sur le champ ; aucune navigation | Non exécuté |
 | T02 | Nom Sara, Endurance, Débutant | Un seul programme : Course Départ | Non exécuté |
 | T03 | Cliquer sur Course Départ | Trois séances, dont Marche rapide | Non exécuté |
-| T04 | Ouvrir Marche rapide | Échauffement 5 min, Marche rapide 20 min, Retour au calme 5 min | Non exécuté |
+| T04 | Ouvrir Marche rapide | Sept exercices avec prescription (séries, répétitions ou durée), repos, durée estimée et consigne de technique | Non exécuté |
 | T05 | Suivi : Valider sans cocher | Toast d'avertissement, pas de récapitulatif | Non exécuté |
 | T06 | Cocher, saisir un ressenti (ou le laisser vide) et Valider | Toast puis AlertDialog récapitulatif | Non exécuté |
 | T07 | Retour depuis chaque écran (bouton Retour, flèche de l'ActionBar, retour système) | Retour sans plantage ; profil conservé | Non exécuté |
@@ -45,9 +61,9 @@ En tête du relevé, indiquer : date, testeur, modèle de l'appareil ou de l'ém
 | T19 | Programmes : bouton « Modifier mon profil », changer d'objectif ou de niveau, Continuer | Retour au profil avec les saisies conservées ; nouveau programme correspondant au nouveau choix | Non exécuté |
 | T20 | Exercices, sans sélectionner de ligne : Actions → Marquer comme réalisé, puis Voir les détails | Toast « Sélectionnez un exercice dans la liste. » ; aucune modification ni boîte de détails | Non exécuté |
 
-**Bilan appareil : 0 exécuté sur 20.** Un APK debug a été compilé (voir ci-dessous) mais n'a encore été installé sur aucun appareil. Compléter la dernière colonne avec le comportement réellement observé, le statut réussi/échoué et la preuve disponible (capture, extrait Logcat).
+Cette grille est le relevé historique de la version 1.0, conservé pour référence : sa dernière colonne n'a pas été complétée scénario par scénario. Les résultats de la version 1.1 sont ceux de la recette automatisée (section « Refonte graphique et programmes réalistes ») et de la validation manuelle de l'application sur Appetize.io (Pixel 7, Android 13) par le groupe le 6 décembre 2026.
 
-**Points à observer après la migration vers AppCompat :** ActionBar verte avec le titre de chaque écran, flèche de retour (absente sur l'accueil), menu à trois points avec Accueil et À propos, couleurs des boutons, cases et boutons radio, présentation des AlertDialog. Le code et le thème ont été adaptés sans pouvoir être affichés sur un appareil.
+**Points à observer après la migration vers AppCompat :** ActionBar sombre avec le titre de chaque écran, flèche de retour (absente sur l'accueil), menu à trois points avec Accueil et À propos, couleurs des boutons, cases et boutons radio, présentation des AlertDialog. Le code et le thème ont été adaptés sans pouvoir être affichés sur un appareil.
 
 ## Vérifications hors appareil (1er décembre 2026)
 

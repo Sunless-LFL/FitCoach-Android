@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : FitCoach
+ Fichier : list_cascade.xml
+ Description : Apparition en cascade des ListView
+ Responsable(s) :
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<layoutAnimation xmlns:android="http://schemas.android.com/apk/res/android" android:animation="@anim/item_enter" android:delay="0.12" android:animationOrder="normal" />

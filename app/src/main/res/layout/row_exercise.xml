@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : FitCoach
+ Fichier : row_exercise.xml
+ Description : Carte d'un exercice : prescription, repos, durée et consigne
+ Responsable(s) :
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="16dp" android:background="@drawable/bg_row" android:foreground="?attr/selectableItemBackground">
+    <ImageView android:layout_width="46dp" android:layout_height="46dp" android:id="@+id/row_icon" android:src="@drawable/ic_pulse" android:importantForAccessibility="no" android:padding="12dp" android:background="@drawable/bg_badge" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1" android:layout_marginStart="14dp" android:layout_marginEnd="8dp">
+        <TextView style="@style/StudioLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/row_meta" android:textSize="11sp" />
+        <TextView style="@style/StudioCardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/row_title" android:layout_marginTop="3dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/row_dose" android:textColor="@color/volt" android:textSize="15sp" android:fontFamily="sans-serif-condensed" android:textStyle="bold" android:layout_marginTop="4dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+            <TextView style="@style/StudioChip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/row_chip1" android:drawableStart="@drawable/ic_pause" />
+            <TextView style="@style/StudioChip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/row_chip2" android:drawableStart="@drawable/ic_clock" android:layout_marginStart="6dp" />
+        </LinearLayout>
+        <TextView style="@style/StudioBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/row_detail" android:textSize="14sp" android:layout_marginTop="8dp" android:maxLines="2" android:ellipsize="end" />
+    </LinearLayout>
+    <ImageView android:layout_width="28dp" android:layout_height="28dp" android:id="@+id/row_end" android:src="@drawable/ic_empty_circle" android:importantForAccessibility="no" />
+</LinearLayout>

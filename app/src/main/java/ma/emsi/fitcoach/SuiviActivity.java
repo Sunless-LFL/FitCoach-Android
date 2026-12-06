@@ -35,10 +35,12 @@ public class SuiviActivity extends BaseActivity {
 
         int pid = getIntent().getIntExtra(PID, -1);
         int sid = getIntent().getIntExtra(SID, -1);
-        if (DemoData.session(pid, sid) == null) {
+        DemoData.Session session = DemoData.session(pid, sid);
+        if (session == null) {
             finish();
             return;
         }
+        paintHeader(DemoData.program(pid).goal, savedInstanceState == null);
 
         record = DemoData.record(extra(NOM), pid, sid);
         completed = findViewById(R.id.completed);
@@ -47,6 +49,11 @@ public class SuiviActivity extends BaseActivity {
 
         TextView summary = findViewById(R.id.summary);
         summary.setText(getString(R.string.exercise_summary, extra(PROGRAMME), extra(SEANCE)));
+
+        // Bilan chiffré : exercices cochés et durée estimée de la séance
+        ((TextView) findViewById(R.id.done_count)).setText(
+                getString(R.string.done_ratio, record.done.size(), session.exercises.length));
+        ((TextView) findViewById(R.id.done_time)).setText(getString(R.string.stat_minutes, session.minutes()));
 
         if (savedInstanceState == null) {
             // Premier affichage : reprise du suivi déjà enregistré
@@ -105,7 +112,7 @@ public class SuiviActivity extends BaseActivity {
 
     // Met à jour le message d'état et le bouton d'annulation
     private void refresh() {
-        status.setText(record.validated ? getString(R.string.already_validated) : "");
+        status.setText(record.validated ? R.string.already_validated : R.string.not_validated);
         findViewById(R.id.clear).setEnabled(record.validated);
     }
 
