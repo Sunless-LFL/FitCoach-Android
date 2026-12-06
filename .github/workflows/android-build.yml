@@ -120,3 +120,25 @@ jobs:
         with:
           name: FitCoach-EMSI-Submission
           path: FitCoach-EMSI-Submission.zip
+
+  delivery:
+    name: Publish tested submission files
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: FitCoach-EMSI-Submission
+      - name: Publish the private repository release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          unzip -j FitCoach-EMSI-Submission.zip FitCoach-debug.apk FitCoach-debug.apk.sha256
+          sha256sum -c FitCoach-debug.apk.sha256
+          if ! gh release view tp1-v1.1 >/dev/null 2>&1; then
+            gh release create tp1-v1.1 --target "$GITHUB_SHA" --title "FitCoach 1.1 · TP1 EMSI" --notes "Application Java/XML. Le dossier de remise inclut les sources, l’APK, sa somme SHA-256 et les résultats de la recette Android." FitCoach-debug.apk FitCoach-debug.apk.sha256 FitCoach-EMSI-Submission.zip
+          fi

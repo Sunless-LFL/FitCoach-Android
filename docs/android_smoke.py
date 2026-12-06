@@ -65,11 +65,21 @@ def test():
     shell("wm","size","1080x1920")
     shell("wm","density","420")
     shell("settings","put","secure","show_ime_with_hard_keyboard","0")
+    shell("input","keyevent","KEYCODE_WAKEUP")
+    shell("wm","dismiss-keyguard")
+    shell("settings","put","global","device_provisioned","1")
+    shell("settings","put","secure","user_setup_complete","1")
+    shell("input","keyevent","KEYCODE_HOME")
     rotate(0)
     adb("install","-r","FitCoach-debug.apk")
     shell("pm","clear",PKG)
     shell("logcat","-c")
-    shell("am","start","-W","-n",PKG+"/.MainActivity")
+    print(shell("am","start","-W","-n",PKG+"/.MainActivity"),flush=True)
+    # Android may present a first-boot system notice above an otherwise ready app.
+    for n in hierarchy().iter("node"):
+        if n.get("package")=="android" and n.get("resource-id")=="android:id/button1":
+            tap("android:id/button1")
+            break
     find("start");shot("01-accueil");tap("start")
     find("name");shot("02-profil");go_bottom();tap("next")
     find("name");check("Le profil vide reste sur le formulaire.")
@@ -114,6 +124,8 @@ if __name__=="__main__":
     try:
         test()
     except Exception:
+        print(shell("logcat","-b","crash","-d")[-9000:],flush=True)
+        print([(n.get("package"),n.get("resource-id"),n.get("text")) for n in hierarchy().iter("node")][:65],flush=True)
         shot("echec")
         (OUT/"hierarchie.xml").write_bytes(ET.tostring(hierarchy(),encoding="utf-8"))
         raise
