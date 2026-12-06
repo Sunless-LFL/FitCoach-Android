@@ -1,0 +1,8 @@
+Le profil vide reste sur le formulaire.
+Le profil débutant ouvre le programme correspondant.
+Sélection, progression, rotation et fiche technique vérifiées.
+Le compteur respecte l’annulation et la confirmation de remise à zéro.
+Le ressenti et la validation reviennent dans la liste des séances.
+La séance peut être rouverte et sa validation retirée.
+Les programmes Prise de masse et Endurance proposent 6 à 10 exercices par séance.
+Les cinq rappels du cycle de vie sont observés et aucun crash AndroidRuntime n’est journalisé.
