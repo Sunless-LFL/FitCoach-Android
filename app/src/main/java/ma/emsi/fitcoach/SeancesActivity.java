@@ -11,6 +11,7 @@ package ma.emsi.fitcoach;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ListView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import java.util.ArrayList;
@@ -35,9 +36,11 @@ public class SeancesActivity extends BaseActivity {
             finish();
             return;
         }
+        paintHeader(program.goal, savedInstanceState == null);
 
         TextView summary = findViewById(R.id.summary);
         summary.setText(getString(R.string.session_summary, extra(PROGRAMME)));
+        ((TextView) findViewById(R.id.program_desc)).setText(program.description);
 
         // La liste est remplie dans onResume() pour être actualisée au retour du suivi
         ListView list = findViewById(R.id.list);
@@ -60,17 +63,32 @@ public class SeancesActivity extends BaseActivity {
             return;
         }
 
-        // Reconstruction des libellés : ✓ séance validée, ○ séance à faire
+        // Reconstruction des cartes : coche verte pour une séance validée
         labels.clear();
+        int validated = 0;
         for (int i = 0; i < program.sessions.size(); i++) {
             DemoData.Record r = DemoData.record(extra(NOM), program.id, i);
             DemoData.Session session = program.sessions.get(i);
-            String meta = getString(r.validated ? R.string.session_badge_done : R.string.session_badge, i + 1);
-            String timing = getString(R.string.work_meta, session.minutes,
-                    getString(session.difficulty), session.exercises.length);
-            labels.add(new WorkoutAdapter.Row(getString(session.name), meta + " · " + timing,
-                    getString(session.description), r.validated ? R.drawable.ic_tick : WorkoutAdapter.iconForGoal(program.goal)));
+            String meta = r.validated
+                    ? getString(R.string.session_badge_done, i + 1)
+                    : getString(R.string.session_badge, i + 1, getString(session.difficulty));
+            int color = r.validated ? getColor(R.color.green) : WorkoutAdapter.colorForGoal(this, program.goal);
+            WorkoutAdapter.Row row = new WorkoutAdapter.Row(getString(session.name), meta,
+                    getString(session.description),
+                    r.validated ? R.drawable.ic_tick : WorkoutAdapter.iconForGoal(program.goal), color);
+            labels.add(row.chips(getString(R.string.session_minutes, session.minutes()),
+                    getString(R.string.session_moves, session.exercises.length)));
+            if (r.validated) {
+                validated++;
+            }
         }
         adapter.notifyDataSetChanged();
+
+        // Progression de la semaine
+        ((TextView) findViewById(R.id.week_progress)).setText(
+                getString(R.string.week_progress, validated, program.sessions.size()));
+        ProgressBar meter = findViewById(R.id.week_meter);
+        meter.setMax(program.sessions.size());
+        meter.setProgress(validated);
     }
 }

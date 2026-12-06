@@ -8,62 +8,171 @@
  - Moussaid Sara
 -->
 <resources>
-    <!-- Équivalent AppCompat de Theme.Material.Light : ActionBar claire, mêmes couleurs -->
-    <style name="Theme.FitCoach" parent="Theme.AppCompat.Light.DarkActionBar">
-        <!-- ActionBar, barre d'état et composants (attributs AppCompat, sans préfixe android:) -->
-        <item name="colorPrimary">@color/primary</item>
-        <item name="colorPrimaryDark">@color/primary_dark</item>
-        <item name="colorAccent">@color/accent</item>
-        <!-- Fond des écrans, barre de navigation et police -->
+    <!-- Thème sombre AppCompat : ActionBar conservée (menu d'options), accents vifs -->
+    <style name="Theme.FitCoach" parent="Theme.AppCompat">
+        <item name="colorPrimary">@color/background</item>
+        <item name="colorPrimaryDark">@color/background</item>
+        <item name="colorAccent">@color/volt</item>
+        <item name="colorControlNormal">@color/muted</item>
+        <item name="colorControlActivated">@color/volt</item>
+        <item name="colorControlHighlight">@color/white_15</item>
         <item name="android:windowBackground">@color/background</item>
-        <item name="android:navigationBarColor">@color/primary_dark</item>
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/muted</item>
         <item name="android:fontFamily">sans-serif</item>
-        <item name="android:windowLightStatusBar">false</item>
-        <item name="actionBarSize">48dp</item>
+        <item name="actionBarStyle">@style/FitActionBar</item>
+        <item name="actionBarSize">56dp</item>
+        <item name="alertDialogTheme">@style/FitDialog</item>
+        <item name="android:windowAnimationStyle">@style/FitTransitions</item>
+        <item name="android:spinnerDropDownItemStyle">@style/FitDropDownItem</item>
+        <item name="android:popupMenuStyle">@style/FitPopup</item>
+        <item name="popupMenuStyle">@style/FitPopup</item>
+        <item name="android:dropDownListViewStyle">@style/FitDropDownList</item>
     </style>
+
+    <!-- ActionBar plate, fondue dans l'arrière-plan -->
+    <style name="FitActionBar" parent="Widget.AppCompat.ActionBar.Solid">
+        <item name="background">@color/background</item>
+        <item name="elevation">0dp</item>
+        <item name="titleTextStyle">@style/FitActionBarTitle</item>
+    </style>
+    <style name="FitActionBarTitle" parent="TextAppearance.AppCompat.Widget.ActionBar.Title">
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <!-- AlertDialog aux coins arrondis -->
+    <style name="FitDialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="colorAccent">@color/volt</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/muted</item>
+    </style>
+
+    <style name="FitPopup" parent="Widget.AppCompat.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_dialog</item>
+    </style>
+    <style name="FitDropDownList" parent="Widget.AppCompat.ListView.DropDown">
+        <item name="android:divider">@color/border</item>
+        <item name="android:dividerHeight">1dp</item>
+    </style>
+    <style name="FitDropDownItem" parent="Widget.AppCompat.DropDownItem.Spinner">
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <!-- Animations d'ouverture et de fermeture des activités -->
+    <style name="FitTransitions" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/screen_open_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/screen_open_exit</item>
+        <item name="android:activityCloseEnterAnimation">@anim/screen_close_enter</item>
+        <item name="android:activityCloseExitAnimation">@anim/screen_close_exit</item>
+    </style>
+
+    <!-- Typographie -->
     <style name="StudioTitle">
         <item name="android:textSize">30sp</item>
         <item name="android:textColor">@color/ink</item>
         <item name="android:fontFamily">sans-serif-black</item>
-        <item name="android:letterSpacing">-0.025</item>
+        <item name="android:letterSpacing">-0.02</item>
         <item name="android:includeFontPadding">false</item>
     </style>
     <style name="StudioLabel">
-        <item name="android:textSize">14sp</item>
-        <item name="android:textColor">@color/accent</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/volt</item>
         <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.12</item>
+        <item name="android:textAllCaps">true</item>
     </style>
     <style name="StudioBody">
         <item name="android:textSize">15sp</item>
         <item name="android:textColor">@color/muted</item>
-        <item name="android:lineSpacingExtra">2dp</item>
+        <item name="android:lineSpacingExtra">3dp</item>
     </style>
     <style name="StudioCardTitle">
-        <item name="android:textSize">19sp</item>
+        <item name="android:textSize">18sp</item>
         <item name="android:textColor">@color/ink</item>
         <item name="android:fontFamily">sans-serif-medium</item>
     </style>
+    <style name="StudioStat">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="StudioStatLabel">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/white_70</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+    <style name="StudioChip">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:drawablePadding">4dp</item>
+        <item name="android:drawableTint">@color/muted</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <!-- Boutons -->
     <style name="StudioPrimary">
         <item name="android:background">@drawable/btn_primary</item>
         <item name="android:backgroundTint">@null</item>
-        <item name="android:textColor">@color/ink</item>
+        <item name="android:textColor">@color/on_volt</item>
         <item name="android:textSize">16sp</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:minHeight">50dp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:minHeight">54dp</item>
         <item name="android:minWidth">0dp</item>
         <item name="android:paddingStart">12dp</item>
         <item name="android:paddingEnd">12dp</item>
+        <item name="android:stateListAnimator">@animator/press_scale</item>
     </style>
     <style name="StudioSecondary">
         <item name="android:background">@drawable/btn_secondary</item>
         <item name="android:backgroundTint">@null</item>
-        <item name="android:textColor">@color/accent</item>
+        <item name="android:textColor">@color/ink</item>
         <item name="android:textSize">14sp</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:minHeight">48dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:minHeight">54dp</item>
         <item name="android:minWidth">0dp</item>
         <item name="android:paddingStart">8dp</item>
         <item name="android:paddingEnd">8dp</item>
+        <item name="android:stateListAnimator">@animator/press_scale</item>
+    </style>
+
+    <!-- Champs de saisie et choix du niveau -->
+    <style name="StudioInput">
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textColorHint">@color/subtle</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:minHeight">54dp</item>
+    </style>
+    <style name="StudioChoice">
+        <item name="android:background">@drawable/bg_choice</item>
+        <item name="android:button">@null</item>
+        <item name="android:drawableEnd">@drawable/choice_mark</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:minHeight">58dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:layout_marginTop">8dp</item>
     </style>
 </resources>

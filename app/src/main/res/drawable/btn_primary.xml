@@ -7,11 +7,11 @@
  - Hajmi Aya
  - Moussaid Sara
 -->
-<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#28000000">
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#33000000">
     <item>
-        <shape>
-            <solid android:color="@color/lime" />
-            <corners android:radius="16dp" />
-        </shape>
+        <selector>
+            <item android:state_enabled="false"><shape><solid android:color="@color/surface_alt" /><corners android:radius="18dp" /></shape></item>
+            <item><shape><solid android:color="@color/volt" /><corners android:radius="18dp" /></shape></item>
+        </selector>
     </item>
 </ripple>

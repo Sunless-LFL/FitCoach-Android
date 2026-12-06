@@ -8,6 +8,6 @@
  - Moussaid Sara
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
-    <path android:pathData="M0,0h48v48H0z" android:fillColor="@color/primary" />
-    <path android:pathData="M8,34l14,-23h9L17,34z M22,34l10,-16h8L30,34z" android:fillColor="@color/lime" />
+    <path android:pathData="M0,0h48v48H0z" android:fillColor="@color/background" />
+    <path android:pathData="M27,6L12,27h10l-3,15l17,-23H25z" android:fillColor="@color/volt" />
 </vector>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : FitCoach
+ Fichier : bg_chip_glass.xml
+ Description : Pastille translucide sur les dégradés
+ Responsable(s) :
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/white_15" />
+    <corners android:radius="14dp" />
+</shape>

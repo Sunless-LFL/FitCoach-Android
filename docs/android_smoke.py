@@ -27,12 +27,13 @@ def find(key, text=None, exact=False):
             if key and n.get("resource-id") != (key if ":" in key else PKG + ":id/" + key):
                 continue
             if text is not None:
-                value = n.get("text", "")
-                if not (value == text if exact else text in value):
+                value = n.get("text", "").casefold()
+                wanted = text.casefold()
+                if not (value == wanted if exact else wanted in value):
                     continue
             return n
         if attempt in (1, 2, 3, 4):
-            area = next((n for n in tree.iter("node") if n.get("class") == "android.widget.ScrollView" and n.get("scrollable") == "true"),None)
+            area = scroll_area(tree)
             if area is not None:
                 x1,y1,x2,y2=bounds(area)
                 hi=y1+(y2-y1)//5
@@ -41,6 +42,12 @@ def find(key, text=None, exact=False):
                 shell("input","swipe",str((x1+x2)//2),str(start),str((x1+x2)//2),str(end),"350")
         time.sleep(.35)
     raise AssertionError(f"Missing visible node {key} {text!r}")
+
+def scroll_area(tree):
+    nodes = [n for n in tree.iter("node") if n.get("scrollable") == "true"]
+    lists = [n for n in nodes if n.get("class") == "android.widget.ListView"]
+    views = [n for n in nodes if n.get("class") == "android.widget.ScrollView"]
+    return (lists or views or [None])[0]
 
 def bounds(node):
     return list(map(int, re.findall(r"\d+", node.attrib["bounds"])))
@@ -72,6 +79,28 @@ def go_bottom():
     x1,y1,x2,y2=bounds(area)
     shell("input","swipe",str((x1+x2)//2),str(y2-20),str((x1+x2)//2),str(y1+20),"400")
 
+def hide_keyboard():
+    ime = shell("dumpsys","input_method")
+    if "mInputShown=true" in ime or "mIsInputViewShown=true" in ime:
+        back()
+
+def explore(name, goal, level, program, sessions, prefix):
+    find("start");tap("start")
+    find("name");tap("name");shell("input","text",name);hide_keyboard()
+    tap("goal");tap(text=goal)
+    tap(level);go_bottom();tap("next")
+    find("row_title",program);shot(prefix+"-programme");tap("row_title",program)
+    rotate(1);find("row_title",sessions[0]);shot(prefix+"-seances-paysage");rotate(0)
+    for i, title in enumerate(sessions):
+        tap("row_title",title)
+        text = find("progress"," exercices").get("text")
+        total = int(re.search(r"/ (\d+)", text).group(1))
+        assert 6 <= total <= 10, (title, total)
+        tap("row_title")
+        find("progress","1 / %d" % total)
+        if i == 0: shot(prefix+"-circuit")
+        back();find("row_title",title)
+
 def test():
     print(shell("wm","size"),shell("wm","density"),flush=True)
     shell("settings","put","secure","show_ime_with_hard_keyboard","0")
@@ -100,19 +129,19 @@ def test():
     find("row_title","Découverte");shot("03-programme")
     check("Le profil débutant ouvre le programme correspondant.")
     tap("row_title")
-    find("row_title","Cardio léger");shot("04-seances");tap("row_title","Cardio léger")
-    find("progress","0 / 7");shot("05-circuit");tap("row_title")
-    find("progress","1 / 7");rotate(1)
-    find("progress","1 / 7")
+    find("row_title","Cardio sans impact");shot("04-seances");tap("row_title","Cardio sans impact")
+    find("progress","0 / 9");shot("05-circuit");tap("row_title")
+    find("progress","1 / 9");rotate(1)
+    find("progress","1 / 9")
     lx,ly,rx,ry=bounds(find("list"))
     assert lx>0 and rx>lx and ry>ly
     shot("06-circuit-paysage");rotate(0)
-    find("progress","1 / 7");tap("actions");tap(text="Voir les détails")
-    find("android:id/message","Déroulez");shot("07-technique");tap("android:id/button1")
+    find("progress","1 / 9");tap("actions");tap(text="Voir les détails")
+    find("android:id/message","Marchez");find("android:id/message","Séries : 1");find("android:id/message","Conseil du coach");shot("07-technique");tap("android:id/button1")
     check("Sélection, progression, rotation et fiche technique vérifiées.")
     tap("actions");tap(text="Réinitialiser");tap("android:id/button2")
-    find("progress","1 / 7");tap("actions");tap(text="Réinitialiser");tap("android:id/button1")
-    find("progress","0 / 7");check("Le compteur respecte l’annulation et la confirmation de remise à zéro.")
+    find("progress","1 / 9");tap("actions");tap(text="Réinitialiser");tap("android:id/button1")
+    find("progress","0 / 9");check("Le compteur respecte l’annulation et la confirmation de remise à zéro.")
     tap("follow");find("completed");tap("validate");find("completed")
     tap("completed");tap("feeling");shell("input","text","Bon%stravail")
     if "mInputShown=true" in shell("dumpsys","input_method") or "mIsInputViewShown=true" in shell("dumpsys","input_method"):
@@ -120,9 +149,16 @@ def test():
     go_bottom();tap("validate");find("android:id/message","Bon travail");tap("android:id/button1")
     find("validation_status","validée");shot("08-bilan");back();find("progress");back()
     find("row_meta","validée");check("Le ressenti et la validation reviennent dans la liste des séances.")
-    tap("row_title","Cardio léger");tap("follow");find("feeling","Bon travail");go_bottom()
+    tap("row_title","Cardio sans impact");tap("follow");find("feeling","Bon travail");go_bottom()
     tap("clear");tap("android:id/button1");assert find("completed").get("checked")=="false"
     check("La séance peut être rouverte et sa validation retirée.")
+    for _ in range(5): back()
+    explore("Iyad","Prise de masse","level_advanced","Power Building",
+            ["Force haut du corps","Force bas du corps","Accessoires et gainage"],"09-masse")
+    for _ in range(3): back()
+    explore("Aya","Endurance","level_intermediate","Fond 10 km",
+            ["Footing facile","Fractionné","Sortie longue"],"10-endurance")
+    check("Les programmes Prise de masse et Endurance proposent 6 à 10 exercices par séance.")
     logs=shell("logcat","-d","-s","FitCoachLifecycle:D","AndroidRuntime:E")
     (OUT/"lifecycle.txt").write_text(logs,encoding="utf8")
     assert "FATAL EXCEPTION" not in logs

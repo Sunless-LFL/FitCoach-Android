@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : FitCoach
+ Fichier : screen_open_enter.xml
+ Description : Animation d'entrée d'un écran
+ Responsable(s) :
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android" android:duration="260" android:interpolator="@android:anim/decelerate_interpolator">
+    <translate android:fromXDelta="12%p" android:toXDelta="0" />
+    <alpha android:fromAlpha="0" android:toAlpha="1" />
+</set>

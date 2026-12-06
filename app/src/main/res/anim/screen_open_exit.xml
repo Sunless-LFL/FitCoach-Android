@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : FitCoach
+ Fichier : screen_open_exit.xml
+ Description : Animation de l'écran précédent à l'ouverture
+ Responsable(s) :
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android" android:duration="260" android:interpolator="@android:anim/decelerate_interpolator">
+    <translate android:fromXDelta="0" android:toXDelta="-6%p" />
+    <alpha android:fromAlpha="1" android:toAlpha="0.4" />
+</set>

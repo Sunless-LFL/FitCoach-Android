@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : FitCoach
+ Fichier : bg_goal_power.xml
+ Description : Dégradé du parcours Prise de masse
+ Responsable(s) :
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient android:angle="315" android:startColor="@color/violet" android:endColor="@color/blue" />
+    <corners android:radius="26dp" />
+</shape>

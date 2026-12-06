@@ -12,6 +12,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.Toast;
 
 import androidx.appcompat.app.ActionBar;
@@ -64,6 +65,20 @@ public abstract class BaseActivity extends AppCompatActivity {
             }
         }
         return true;
+    }
+
+    // Colore l'en-tête selon l'objectif et l'anime à l'ouverture de l'écran
+    protected void paintHeader(int goal, boolean animate) {
+        View header = findViewById(R.id.header);
+        if (header == null) {
+            return;
+        }
+        header.setBackgroundResource(WorkoutAdapter.headerForGoal(goal));
+        if (animate) {
+            header.setAlpha(0f);
+            header.setTranslationY(getResources().getDisplayMetrics().density * 16);
+            header.animate().alpha(1f).translationY(0f).setDuration(380).setStartDelay(60).start();
+        }
     }
 
     // Bouton « Retour » présent dans les layouts

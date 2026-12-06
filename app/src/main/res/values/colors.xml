@@ -8,18 +8,26 @@
  - Moussaid Sara
 -->
 <resources>
-    <color name="primary">#202039</color>
-    <color name="primary_dark">#18182A</color>
-    <color name="accent">#5D49C6</color>
-    <color name="background">#F7F6FB</color>
-    <color name="surface">#FFFFFF</color>
-    <color name="ink">#1B1B31</color>
-    <color name="muted">#55556B</color>
-    <color name="border">#DEDFEB</color>
-    <color name="lime">#DAFF61</color>
-    <color name="purple">#B7A7FF</color>
-    <color name="lilac">#ECE8FF</color>
-    <color name="coral">#FF856C</color>
-    <color name="navy">#323153</color>
-    <color name="light">#F5F2FF</color>
+    <!-- Fonds sombres : écran, cartes, champs -->
+    <color name="background">#0B0C12</color>
+    <color name="surface">#151722</color>
+    <color name="surface_alt">#1E2130</color>
+    <color name="border">#2A2E42</color>
+    <!-- Textes -->
+    <color name="ink">#F5F6FA</color>
+    <color name="muted">#A3A9BD</color>
+    <color name="subtle">#70768C</color>
+    <color name="on_volt">#0B0C12</color>
+    <!-- Accents vifs -->
+    <color name="volt">#C8FF2E</color>
+    <color name="volt_dim">#2A3310</color>
+    <color name="orange">#FF6A3D</color>
+    <color name="pink">#FF3D81</color>
+    <color name="violet">#7C5CFF</color>
+    <color name="blue">#3D7BFF</color>
+    <color name="cyan">#22D3EE</color>
+    <color name="green">#34D399</color>
+    <color name="white_70">#B3FFFFFF</color>
+    <color name="white_15">#26FFFFFF</color>
+    <color name="black_25">#40000000</color>
 </resources>

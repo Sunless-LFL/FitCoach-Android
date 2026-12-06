@@ -8,6 +8,6 @@
  - Moussaid Sara
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="@color/primary" />
-    <corners android:radius="24dp" />
+    <gradient android:angle="315" android:startColor="@color/orange" android:centerColor="@color/pink" android:endColor="@color/violet" android:type="linear" />
+    <corners android:radius="28dp" />
 </shape>

@@ -18,6 +18,8 @@ import java.util.List;
 
 public class ProgrammesActivity extends BaseActivity {
 
+    private static final int[] WEEK_TIPS = {R.string.week_0, R.string.week_1, R.string.week_2};
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -28,19 +30,29 @@ public class ProgrammesActivity extends BaseActivity {
             return;
         }
 
+        int goal = getIntent().getIntExtra("GOAL_INDEX", -1);
+        int level = getIntent().getIntExtra("LEVEL_INDEX", -1);
+        paintHeader(goal, savedInstanceState == null);
+
         // Rappel du profil reçu avec getStringExtra()
         TextView summary = findViewById(R.id.summary);
         summary.setText(getString(R.string.profile_summary, extra(NOM), extra(OBJECTIF), extra(NIVEAU)));
 
+        // Conseil d'organisation de la semaine selon l'objectif
+        if (goal >= 0 && goal < WEEK_TIPS.length) {
+            ((TextView) findViewById(R.id.tip)).setText(WEEK_TIPS[goal]);
+        }
+
         // Filtrage des programmes selon l'objectif et le niveau choisis
-        List<DemoData.Program> result = DemoData.filter(
-                getIntent().getIntExtra("GOAL_INDEX", -1),
-                getIntent().getIntExtra("LEVEL_INDEX", -1));
+        List<DemoData.Program> result = DemoData.filter(goal, level);
         ArrayList<WorkoutAdapter.Row> labels = new ArrayList<>();
         for (DemoData.Program p : result) {
-            labels.add(new WorkoutAdapter.Row(getString(p.name),
+            WorkoutAdapter.Row row = new WorkoutAdapter.Row(getString(p.name),
                     getString(R.string.plan_meta, extra(NIVEAU)), getString(p.description),
-                    WorkoutAdapter.iconForGoal(p.goal)));
+                    WorkoutAdapter.iconForGoal(p.goal), WorkoutAdapter.colorForGoal(this, p.goal));
+            labels.add(row.chips(
+                    getString(R.string.plan_week, DemoData.time(this, p.minutes() * 60)),
+                    getString(R.string.plan_sessions, p.sessions.size())));
         }
 
         TextView count = findViewById(R.id.count);

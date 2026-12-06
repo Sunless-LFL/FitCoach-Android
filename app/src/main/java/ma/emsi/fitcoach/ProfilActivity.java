@@ -30,8 +30,8 @@ public class ProfilActivity extends BaseActivity {
 
         // Spinner des objectifs alimenté par le tableau R.array.goals
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(
-                this, R.array.goals, android.R.layout.simple_spinner_item);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+                this, R.array.goals, R.layout.spinner_item);
+        adapter.setDropDownViewResource(R.layout.spinner_dropdown);
         goal.setAdapter(adapter);
 
         findViewById(R.id.next).setOnClickListener(v -> {
