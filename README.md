@@ -105,9 +105,7 @@ Le workflow [Android CI](.github/workflows/android-build.yml) valide le wrapper 
 
 ## Télécharger l'APK
 
-En attendant la publication d'une release, l'APK de chaque compilation réussie est disponible dans l'onglet **Actions** du dépôt : ouvrir la dernière exécution réussie du workflow *Android CI* et télécharger l'artefact **FitCoach-debug-apk** (APK et fichier `.sha256`). Sur le téléphone, autoriser l'installation d'applications provenant de sources inconnues pour installer cet APK de débogage.
-
-Après la recette sur appareil, l'APK testé sera ajouté au dossier `apk/` et publié dans une release GitHub.
+La [remise TP1 v1.1](https://github.com/Sunless-LFL/FitCoach-Android/releases/tag/tp1-v1.1) regroupe l’APK installable, sa somme SHA-256 et le dossier complet. Le ZIP inclut le projet Android importable, le binaire testé, les captures en portrait et paysage et le journal de recette. La version étiquetée du dépôt contient également le binaire dans le dossier apk.
 
 ## Tests et conformité
 
