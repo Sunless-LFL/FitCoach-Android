@@ -22,6 +22,18 @@ Références : TP1-Android.pdf (3 pages) et fiche de conception Android `FitCoac
 
 Le workflow exécute le parcours sur un émulateur Android 11. Les résultats effectivement observés sont enregistrés dans recette/checks.txt avec les captures et les traces de cycle de vie. La grille ci-dessous est le relevé historique de la version 1.0.
 
+## Refonte graphique et programmes réalistes (6 décembre 2026)
+
+| Vérification | Observation |
+|---|---|
+| Exigences du TP conservées | Java et XML uniquement ; six `Activity` dérivées d'`AppCompatActivity` ; `Intent` explicites avec extras ; `ListView` alimentées par `WorkoutAdapter` (dérivé d'`ArrayAdapter`) et `Spinner` alimenté par `ArrayAdapter` ; ActionBar, menu d'options, `PopupMenu`, `AlertDialog`, cycle de vie et rotation inchangés |
+| Interface en français | Tous les textes dans `strings.xml` |
+| En-têtes | Les en-têtes existants sont identiques octet pour octet à la version précédente ; chaque nouveau fichier porte un en-tête au même format, attribué selon `docs/RESPONSABILITES.md` |
+| Contenu | 27 séances de 7 à 10 exercices (216 au total, 62 exercices différents), chacun avec consigne, séries, répétitions ou durée, repos, durée estimée et conseil |
+| Recette automatisée (émulateur Android 11, GitHub Actions) | Parcours complet Perte de poids / Débutant (profil vide refusé, programme, séances, 9 exercices, rotation, fiche technique, remise à zéro, bilan, annulation de la validation), puis Prise de masse / Avancé et Endurance / Intermédiaire : chaque séance ouverte compte entre 6 et 10 exercices, listes en paysage vérifiées, aucun crash `AndroidRuntime`, cinq rappels du cycle de vie observés |
+| Preuves | Dossier `recette/` du ZIP de remise : `checks.txt`, `lifecycle.txt` et 14 captures portrait et paysage |
+| Android Lint | 0 erreur |
+
 ## Grille de référence initiale
 
 En tête du relevé, indiquer : date, testeur, modèle de l'appareil ou de l'émulateur, version Android / API et SHA-256 de l'APK testé.

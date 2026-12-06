@@ -7,7 +7,7 @@
  - Hajmi Aya
  - Moussaid Sara
 -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="6dp" android:paddingBottom="10dp" android:background="@color/background">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="6dp" android:paddingBottom="10dp">
     <ScrollView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="0.9" android:layout_marginEnd="16dp" android:scrollbars="none"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
     <TextView style="@style/StudioLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/step4" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/header" android:orientation="vertical" android:background="@drawable/bg_goal_burn" android:padding="16dp" android:layout_marginTop="10dp">
