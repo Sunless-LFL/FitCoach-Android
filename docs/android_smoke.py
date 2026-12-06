@@ -21,8 +21,9 @@ def hierarchy():
     return ET.fromstring(adb("exec-out", "cat", "/sdcard/fitcoach-test.xml"))
 
 def find(key, text=None, exact=False):
-    for _ in range(4):
-        for n in hierarchy().iter("node"):
+    for attempt in range(6):
+        tree = hierarchy()
+        for n in tree.iter("node"):
             if key and n.get("resource-id") != (key if ":" in key else PKG + ":id/" + key):
                 continue
             if text is not None:
@@ -30,6 +31,14 @@ def find(key, text=None, exact=False):
                 if not (value == text if exact else text in value):
                     continue
             return n
+        if attempt in (1, 2, 3, 4):
+            area = next((n for n in tree.iter("node") if n.get("class") == "android.widget.ScrollView" and n.get("scrollable") == "true"),None)
+            if area is not None:
+                x1,y1,x2,y2=bounds(area)
+                hi=y1+(y2-y1)//5
+                lo=y2-(y2-y1)//5
+                start,end=(lo,hi) if attempt<4 else (hi,lo)
+                shell("input","swipe",str((x1+x2)//2),str(start),str((x1+x2)//2),str(end),"350")
         time.sleep(.35)
     raise AssertionError(f"Missing visible node {key} {text!r}")
 
@@ -58,12 +67,13 @@ def rotate(value):
     time.sleep(1)
 
 def go_bottom():
-    x1,y1,x2,y2=bounds(next(n for n in hierarchy().iter("node") if n.get("class")=="android.widget.ScrollView"))
+    area = next((n for n in hierarchy().iter("node") if n.get("class")=="android.widget.ScrollView" and n.get("scrollable")=="true"),None)
+    if area is None: return
+    x1,y1,x2,y2=bounds(area)
     shell("input","swipe",str((x1+x2)//2),str(y2-20),str((x1+x2)//2),str(y1+20),"400")
 
 def test():
-    shell("wm","size","1080x1920")
-    shell("wm","density","420")
+    print(shell("wm","size"),shell("wm","density"),flush=True)
     shell("settings","put","secure","show_ime_with_hard_keyboard","0")
     shell("input","keyevent","KEYCODE_WAKEUP")
     shell("wm","dismiss-keyguard")
@@ -125,7 +135,7 @@ if __name__=="__main__":
         test()
     except Exception:
         print(shell("logcat","-b","crash","-d")[-9000:],flush=True)
-        print([(n.get("package"),n.get("resource-id"),n.get("text")) for n in hierarchy().iter("node")][:65],flush=True)
+        print([(n.get("package"),n.get("resource-id"),n.get("text"),n.get("bounds")) for n in hierarchy().iter("node")][:65],flush=True)
         shot("echec")
         (OUT/"hierarchie.xml").write_bytes(ET.tostring(hierarchy(),encoding="utf-8"))
         raise
