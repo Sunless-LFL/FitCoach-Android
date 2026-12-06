@@ -80,7 +80,6 @@
     <string name="session_moves">%1$d exercices</string>
 
     <!-- Exercices -->
-    <string name="exercise_intro">Votre séance</string>
     <string name="exercise_summary">%2$s · %1$s</string>
     <string name="exercise_progress">%1$d / %2$d exercices réalisés</string>
     <string name="exercise_help">Touchez un exercice pour le cocher · appui long pour la technique.</string>

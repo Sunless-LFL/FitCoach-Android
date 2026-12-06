@@ -21,4 +21,9 @@ FitCoach est un projet académique collaboratif (EMSI, 4IIR G6, 2026–2027). La
 | `menu_options.xml`, `menu_exercise.xml` | Hajmi Aya, Moussaid Sara |
 | `colors.xml`, `strings.xml`, `themes.xml` | Hajmi Aya, Moussaid Sara |
 
-Les nouvelles cartes de liste utilisent WorkoutAdapter.java (listes et filtrage). Le layout row_workout.xml, les boutons, les formes et les icônes suivent la répartition des ressources graphiques ci-dessus.
+| `WorkoutAdapter.java` | Moussaid Sara, Benchagra Iyad |
+| Layouts `row_workout`, `row_exercise`, `spinner_item`, `spinner_dropdown` | Hajmi Aya, Moussaid Sara |
+| Formes, dégradés et icônes du dossier `drawable/` | Hajmi Aya, Moussaid Sara |
+| Animations des dossiers `anim/` et `animator/` | Hajmi Aya, Moussaid Sara |
+
+Les cartes de liste utilisent `WorkoutAdapter.java` (listes et filtrage). Les dispositions de cartes, les boutons, les formes, les icônes et les animations suivent la répartition des ressources graphiques ci-dessus.

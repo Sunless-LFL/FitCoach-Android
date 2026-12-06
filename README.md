@@ -26,15 +26,19 @@ L'initialisation du projet, l'écran d'accueil, les tests finaux et la livraison
 ## Fonctionnalités
 
 - **Accueil** : présentation de l'application et accès au parcours.
-- **Profil** : saisie du nom (obligatoire, contrôlé), choix de l'objectif dans un `Spinner` (Perte de poids, Prise de masse, Endurance) et du niveau avec des `RadioButton` (Débutant, Intermédiaire, Avancé).
-- **Programmes** : filtrage des neuf programmes fictifs (3 objectifs × 3 niveaux) et affichage du programme adapté dans une `ListView`.
-- **Séances** : trois séances par programme, marquées ✓ lorsqu'elles sont validées ; la liste est actualisée au retour du suivi.
-- **Exercices** : sept exercices guidés par séance. Un clic sélectionne l'exercice et bascule son état réalisé / à faire ; un appui long ou le bouton « Actions » ouvre un `PopupMenu` (marquer réalisé, marquer à faire, voir les détails, réinitialiser avec confirmation). Compteur de progression mis à jour à chaque modification.
-- **Suivi** : case « Séance réalisée », ressenti facultatif, validation avec récapitulatif dans un `AlertDialog`, annulation de la validation après confirmation.
+- **Profil** : saisie du nom (obligatoire, contrôlé), choix de l'objectif dans un `Spinner` (Perte de poids, Prise de masse, Endurance) et du niveau avec des `RadioButton` présentés en cartes (Débutant, Intermédiaire, Avancé).
+- **Programmes** : filtrage des neuf programmes (3 objectifs × 3 niveaux) et affichage du programme adapté dans une `ListView`, avec sa durée hebdomadaire et une semaine type conseillée.
+- **Séances** : trois séances par programme (durée, nombre d'exercices, niveau), marquées validées en vert ; la progression de la semaine est actualisée au retour du suivi.
+- **Exercices** : 7 à 10 exercices par séance. Chaque carte affiche la famille (échauffement, renforcement, cardio, gainage, mobilité, course), la prescription (`3 × 12 rép.`, `4 × 40 s`, `… / côté`), le repos, la durée estimée et la consigne technique. Un clic coche ou décoche l'exercice ; un appui long ou le bouton « Actions » ouvre un `PopupMenu` (marquer réalisé, marquer à faire, voir la fiche complète avec conseil du coach, réinitialiser avec confirmation). Barre de progression animée.
+- **Suivi** : bilan chiffré (exercices cochés, durée), case « Séance réalisée », ressenti facultatif, validation avec récapitulatif dans un `AlertDialog`, annulation de la validation après confirmation.
 - **ActionBar** : titre de chaque écran, flèche de retour et menu d'options « Accueil » (avec confirmation) et « À propos ».
 - **Orientation** : variantes paysage pour Programmes, Séances et Exercices ; état conservé lors de la rotation.
 
-Au total : 9 programmes, 27 séances et 189 étapes guidées. Les données de suivi restent en mémoire ; la base de données, les traitements asynchrones et les API Android feront l'objet des TP suivants.
+Au total : 9 programmes, 27 séances et 216 exercices prescrits, tirés d'une bibliothèque de 62 exercices. La durée de chaque séance est calculée à partir des séries, répétitions (3 s par répétition), durées d'effort et temps de repos : de 16 min (mobilité) à 98 min (sortie longue semi-marathon). Les données de suivi restent en mémoire ; la base de données, les traitements asynchrones et les API Android feront l'objet des TP suivants.
+
+## Design
+
+Thème sombre AppCompat avec des accents vifs : jaune « volt » pour les actions principales, dégradés orange-rose (Perte de poids), violet-bleu (Prise de masse) et cyan-vert (Endurance) pour les en-têtes, une couleur et une icône vectorielle par famille d'exercice. Cartes arrondies, pastilles d'information, boîtes de dialogue et menus assortis. Animations : transitions entre écrans, apparition en cascade des listes, en-têtes animés, rebond de la coche et progression animée, effet d'enfoncement des boutons.
 
 ## Captures d'écran
 
@@ -61,20 +65,21 @@ MainActivity ──► ProfilActivity ──► ProgrammesActivity ──► Sea
 ```
 
 - **`BaseActivity`** (dérivée d'`AppCompatActivity`) : classe mère des six écrans. Elle configure l'ActionBar, gère le menu d'options et ses `AlertDialog`, le bouton Retour et la transmission des données : chaque `Intent` explicite recopie les extras reçus (`NOM`, `OBJECTIF`, `NIVEAU`, `PROGRAMME`, `SEANCE` et les indices).
-- **`DemoData`** : données fictives construites avec des tableaux et des collections Java, filtrage par objectif et niveau, suivi des séances en mémoire.
-- **Adaptateurs** : `ArrayAdapter` pour le `Spinner` des objectifs et les trois `ListView`, actualisés avec `notifyDataSetChanged()`.
+- **`DemoData`** : bibliothèque d'exercices et programmes construits avec des tableaux et des collections Java ; chaque exercice prescrit porte ses séries, répétitions ou durée, son repos et sa famille. Filtrage par objectif et niveau, calcul des durées, suivi des séances en mémoire.
+- **Adaptateurs** : `ArrayAdapter` pour le `Spinner` des objectifs ; `WorkoutAdapter` (dérivé d'`ArrayAdapter`) pour les trois `ListView`, avec deux dispositions de carte (`row_workout`, `row_exercise`), actualisé avec `notifyDataSetChanged()`.
 - **Cycle de vie** : `ExercicesActivity` redéfinit `onStart`, `onResume`, `onPause`, `onStop` et `onDestroy` (tag Logcat `FitCoachLifecycle`) et sauvegarde son état dans `onSaveInstanceState`.
 
 ```
 app/src/main/
 ├── AndroidManifest.xml
 ├── java/ma/emsi/fitcoach/   BaseActivity, MainActivity, ProfilActivity, ProgrammesActivity,
-│                            SeancesActivity, ExercicesActivity, SuiviActivity, DemoData
+│                            SeancesActivity, ExercicesActivity, SuiviActivity, DemoData, WorkoutAdapter
 └── res/
-    ├── layout/              six écrans en portrait
+    ├── layout/              six écrans en portrait, cartes de liste, éléments du Spinner
     ├── layout-land/         Programmes, Séances, Exercices en paysage
     ├── menu/                menu d'options et PopupMenu
-    ├── drawable/            icône vectorielle et forme de carte
+    ├── drawable/            icônes vectorielles, dégradés, formes (cartes, pastilles, champs)
+    ├── anim/, animator/     transitions d'écran, cascade des listes, effet des boutons
     └── values/              textes, couleurs, thème
 ```
 

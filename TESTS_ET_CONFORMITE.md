@@ -31,7 +31,7 @@ En tête du relevé, indiquer : date, testeur, modèle de l'appareil ou de l'ém
 | T01 | Profil : Continuer avec un nom vide ou composé d'espaces | Erreur sur le champ ; aucune navigation | Non exécuté |
 | T02 | Nom Sara, Endurance, Débutant | Un seul programme : Course Départ | Non exécuté |
 | T03 | Cliquer sur Course Départ | Trois séances, dont Marche rapide | Non exécuté |
-| T04 | Ouvrir Marche rapide | Sept mouvements avec prescription et consigne de technique | Non exécuté |
+| T04 | Ouvrir Marche rapide | Sept exercices avec prescription (séries, répétitions ou durée), repos, durée estimée et consigne de technique | Non exécuté |
 | T05 | Suivi : Valider sans cocher | Toast d'avertissement, pas de récapitulatif | Non exécuté |
 | T06 | Cocher, saisir un ressenti (ou le laisser vide) et Valider | Toast puis AlertDialog récapitulatif | Non exécuté |
 | T07 | Retour depuis chaque écran (bouton Retour, flèche de l'ActionBar, retour système) | Retour sans plantage ; profil conservé | Non exécuté |

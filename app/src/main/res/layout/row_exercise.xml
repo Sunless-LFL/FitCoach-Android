@@ -17,7 +17,7 @@
             <TextView style="@style/StudioChip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/row_chip1" android:drawableStart="@drawable/ic_pause" />
             <TextView style="@style/StudioChip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/row_chip2" android:drawableStart="@drawable/ic_clock" android:layout_marginStart="6dp" />
         </LinearLayout>
-        <TextView style="@style/StudioBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/row_detail" android:textSize="14sp" android:layout_marginTop="8dp" android:maxLines="3" android:ellipsize="end" />
+        <TextView style="@style/StudioBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/row_detail" android:textSize="14sp" android:layout_marginTop="8dp" android:maxLines="2" android:ellipsize="end" />
     </LinearLayout>
     <ImageView android:layout_width="28dp" android:layout_height="28dp" android:id="@+id/row_end" android:src="@drawable/ic_empty_circle" android:importantForAccessibility="no" />
 </LinearLayout>
