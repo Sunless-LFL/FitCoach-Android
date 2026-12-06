@@ -5,7 +5,7 @@ Références : TP1-Android.pdf (3 pages) et fiche de conception Android `FitCoac
 | Exigence | Emplacement | État |
 |---|---|---|
 | Projet Android Java/XML | Gradle, Manifest, 6 activités, layouts XML | Implémenté. Projet non généré par l'assistant « Empty Views Activity » ; structure alignée sur les exemples du cours (`AppCompatActivity`, dépendance AppCompat) |
-| En-têtes d'identification | Les 8 Java et 17 XML | Format du modèle du TP ; responsables selon la répartition de la fiche de conception (§ 6.1) |
+| En-têtes d'identification | Les 9 Java et 27 XML | Format du modèle du TP ; responsables selon la répartition de la fiche de conception (§ 6.1) |
 | Composants graphiques | TextView, EditText, Button, ImageView, RadioButton, CheckBox, Spinner, ListView | Implémenté |
 | Conteneurs | LinearLayout (portrait et paysage), ScrollView | Implémenté |
 | Données fictives, ArrayAdapter | DemoData (tableaux et collections), Profil (Spinner), Programmes, Séances, Exercices (ListView) | Implémenté |
@@ -18,7 +18,11 @@ Références : TP1-Android.pdf (3 pages) et fiche de conception Android `FitCoac
 | Cycle de vie et rotation | ExercicesActivity (Logcat, Bundle) | Implémenté, rotation à tester sur appareil |
 | APK et dépôt GitHub | APK debug compilé par GitHub Actions ; dépôt GitHub privé | Recette sur appareil, publication et remise à réaliser |
 
-## Recette sur téléphone ou émulateur
+## Recette de la version 1.1
+
+Le workflow exécute le parcours sur un émulateur Android 11. Les résultats effectivement observés sont enregistrés dans recette/checks.txt avec les captures et les traces de cycle de vie. La grille ci-dessous est le relevé historique de la version 1.0.
+
+## Grille de référence initiale
 
 En tête du relevé, indiquer : date, testeur, modèle de l'appareil ou de l'émulateur, version Android / API et SHA-256 de l'APK testé.
 
@@ -27,7 +31,7 @@ En tête du relevé, indiquer : date, testeur, modèle de l'appareil ou de l'ém
 | T01 | Profil : Continuer avec un nom vide ou composé d'espaces | Erreur sur le champ ; aucune navigation | Non exécuté |
 | T02 | Nom Sara, Endurance, Débutant | Un seul programme : Course Départ | Non exécuté |
 | T03 | Cliquer sur Course Départ | Trois séances, dont Marche rapide | Non exécuté |
-| T04 | Ouvrir Marche rapide | Échauffement 5 min, Marche rapide 20 min, Retour au calme 5 min | Non exécuté |
+| T04 | Ouvrir Marche rapide | Sept mouvements avec prescription et consigne de technique | Non exécuté |
 | T05 | Suivi : Valider sans cocher | Toast d'avertissement, pas de récapitulatif | Non exécuté |
 | T06 | Cocher, saisir un ressenti (ou le laisser vide) et Valider | Toast puis AlertDialog récapitulatif | Non exécuté |
 | T07 | Retour depuis chaque écran (bouton Retour, flèche de l'ActionBar, retour système) | Retour sans plantage ; profil conservé | Non exécuté |
@@ -47,7 +51,7 @@ En tête du relevé, indiquer : date, testeur, modèle de l'appareil ou de l'ém
 
 **Bilan appareil : 0 exécuté sur 20.** Un APK debug a été compilé (voir ci-dessous) mais n'a encore été installé sur aucun appareil. Compléter la dernière colonne avec le comportement réellement observé, le statut réussi/échoué et la preuve disponible (capture, extrait Logcat).
 
-**Points à observer après la migration vers AppCompat :** ActionBar verte avec le titre de chaque écran, flèche de retour (absente sur l'accueil), menu à trois points avec Accueil et À propos, couleurs des boutons, cases et boutons radio, présentation des AlertDialog. Le code et le thème ont été adaptés sans pouvoir être affichés sur un appareil.
+**Points à observer après la migration vers AppCompat :** ActionBar sombre avec le titre de chaque écran, flèche de retour (absente sur l'accueil), menu à trois points avec Accueil et À propos, couleurs des boutons, cases et boutons radio, présentation des AlertDialog. Le code et le thème ont été adaptés sans pouvoir être affichés sur un appareil.
 
 ## Vérifications hors appareil (1er décembre 2026)
 

@@ -85,3 +85,38 @@ jobs:
           path: app/build/reports/lint-results-debug.*
           if-no-files-found: ignore
           retention-days: 30
+
+      - name: Enable hardware acceleration for Android tests
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Test the packaged APK on Android 11
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: default
+          disable-animations: true
+          script: python3 docs/android_smoke.py
+
+      - name: Upload device evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: FitCoach-device-checks
+          path: recette/
+          if-no-files-found: ignore
+
+      - name: Assemble final submission
+        run: |
+          git archive --format=zip --prefix=FitCoach-Android/ -o FitCoach-EMSI-Submission.zip HEAD
+          zip -q -r FitCoach-EMSI-Submission.zip FitCoach-debug.apk FitCoach-debug.apk.sha256 recette
+          unzip -tq FitCoach-EMSI-Submission.zip
+
+      - name: Upload submission
+        uses: actions/upload-artifact@v7
+        with:
+          name: FitCoach-EMSI-Submission
+          path: FitCoach-EMSI-Submission.zip

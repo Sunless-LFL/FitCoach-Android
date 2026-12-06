@@ -7,17 +7,19 @@
  - Hajmi Aya
  - Moussaid Sara
 -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:padding="12dp">
-  <ScrollView android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:fillViewport="true" android:layout_marginEnd="12dp">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
-      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/step4" android:textSize="12sp" android:textColor="@color/ink" android:textStyle="bold" android:layout_marginBottom="10dp"/>
-      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/exercise_intro" android:textSize="21sp" android:textColor="@color/ink" android:textStyle="bold" android:layout_marginBottom="10dp"/>
-      <TextView android:id="@+id/summary" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="15sp" android:textColor="@color/muted" android:layout_marginBottom="10dp"/>
-      <TextView android:id="@+id/progress" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textColor="@color/ink" android:textStyle="bold" android:layout_marginBottom="10dp"/>
-      <Button android:id="@+id/actions" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/exercise_actions" android:textAllCaps="false" android:minHeight="48dp"/>
-      <Button android:id="@+id/follow" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/follow" android:textAllCaps="false" android:minHeight="48dp"/>
-      <Button android:id="@+id/back" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/back" android:textAllCaps="false" android:minHeight="48dp"/>
-    </LinearLayout>
-  </ScrollView>
-  <ListView android:id="@+id/list" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@drawable/bg_card" android:dividerHeight="1dp" android:choiceMode="singleChoice"/>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical" android:padding="12dp" android:background="@color/background">
+    <ScrollView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="0.87" android:layout_marginEnd="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView style="@style/StudioLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/step4" />
+            <TextView style="@style/StudioTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/exercise_intro" android:layout_marginTop="4dp" android:layout_marginBottom="10dp" />
+            <TextView style="@style/StudioBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/summary" android:maxLines="2" android:ellipsize="end" />
+            <TextView style="@style/StudioLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/progress" android:layout_marginTop="6dp" />
+            <ProgressBar style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="6dp" android:id="@+id/meter" android:progressTint="@color/accent" android:progressBackgroundTint="@color/border" />
+            <TextView style="@style/StudioBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/exercise_help" android:textSize="13sp" android:layout_marginTop="4dp" />
+            <Button style="@style/StudioSecondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/back" android:text="@string/back" android:layout_marginTop="7dp" />
+            <Button style="@style/StudioSecondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/actions" android:text="@string/exercise_actions" android:layout_marginTop="7dp" />
+            <Button style="@style/StudioPrimary" android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/follow" android:text="@string/follow" android:layout_marginTop="7dp" />
+        </LinearLayout>
+    </ScrollView>
+    <ListView android:layout_width="0dp" android:layout_height="match_parent" android:id="@+id/list" android:divider="@android:color/transparent" android:dividerHeight="8dp" android:listSelector="@android:color/transparent" android:choiceMode="singleChoice" android:layout_weight="1.35" />
 </LinearLayout>

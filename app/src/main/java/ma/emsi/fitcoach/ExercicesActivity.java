@@ -11,7 +11,6 @@ package ma.emsi.fitcoach;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
-import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.PopupMenu;
 import android.widget.TextView;
@@ -25,10 +24,11 @@ public class ExercicesActivity extends BaseActivity {
 
     private static final String TAG = "FitCoachLifecycle";
 
+    private int goal;
     private DemoData.Session session;
     private DemoData.Record record;
-    private ArrayAdapter<String> adapter;
-    private final ArrayList<String> labels = new ArrayList<>();
+    private WorkoutAdapter adapter;
+    private final ArrayList<WorkoutAdapter.Row> labels = new ArrayList<>();
     private int selected = -1; // position de l'exercice sélectionné
 
     @Override
@@ -48,6 +48,7 @@ public class ExercicesActivity extends BaseActivity {
             finish();
             return;
         }
+        goal = DemoData.program(pid).goal;
         record = DemoData.record(extra(NOM), pid, sid);
 
         // Restauration après rotation : sélection et exercices réalisés
@@ -63,11 +64,11 @@ public class ExercicesActivity extends BaseActivity {
         }
 
         TextView summary = findViewById(R.id.summary);
-        summary.setText(getString(R.string.exercise_summary, extra(PROGRAMME), extra(SEANCE)));
+        summary.setText(getString(R.string.exercise_summary, getString(R.string.time_meta, session.minutes, getString(session.difficulty)), extra(SEANCE)));
 
         // Liste à choix unique alimentée par un ArrayAdapter
         ListView list = findViewById(R.id.list);
-        adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_single_choice, labels);
+        adapter = new WorkoutAdapter(this, labels);
         list.setAdapter(adapter);
         refresh();
 
@@ -99,8 +100,12 @@ public class ExercicesActivity extends BaseActivity {
         }
         labels.clear();
         for (int i = 0; i < session.exercises.length; i++) {
-            int format = record.done.contains(i) ? R.string.exercise_done : R.string.exercise_todo;
-            labels.add(getString(format, getString(session.exercises[i])));
+            DemoData.Move move = session.exercises[i];
+            boolean done = record.done.contains(i);
+            String meta = getString(R.string.move_meta, getString(move.dose),
+                    getString(done ? R.string.move_state_done : R.string.move_state_todo));
+            labels.add(new WorkoutAdapter.Row(getString(move.name), meta, getString(move.cue),
+                    done ? R.drawable.ic_tick : WorkoutAdapter.iconForGoal(goal)));
         }
         adapter.notifyDataSetChanged();
 
@@ -110,6 +115,9 @@ public class ExercicesActivity extends BaseActivity {
             list.setItemChecked(selected, true);
         }
 
+        android.widget.ProgressBar meter = findViewById(R.id.meter);
+        meter.setMax(session.exercises.length);
+        meter.setProgress(record.done.size());
         TextView progress = findViewById(R.id.progress);
         progress.setText(getString(R.string.exercise_progress, record.done.size(), session.exercises.length));
     }
@@ -146,10 +154,12 @@ public class ExercicesActivity extends BaseActivity {
             } else if (id == R.id.action_todo) {
                 record.done.remove(selected);
             } else if (id == R.id.action_details) {
+                DemoData.Move move = session.exercises[selected];
+                String cue = getString(move.cue);
+                if (goal == 1) cue += "\n\n" + getString(R.string.set_rest);
                 new AlertDialog.Builder(this)
-                        .setTitle(R.string.details)
-                        .setMessage(getString(R.string.exercise_info,
-                                getString(session.exercises[selected]), extra(SEANCE)))
+                        .setTitle(getString(move.name))
+                        .setMessage(getString(R.string.details_cue, getString(move.dose), cue))
                         .setPositiveButton(R.string.ok, null)
                         .show();
             } else {

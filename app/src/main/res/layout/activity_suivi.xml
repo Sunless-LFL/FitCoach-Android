@@ -7,17 +7,20 @@
  - Hajmi Aya
  - Moussaid Sara
 -->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
-  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/step5" android:textSize="12sp" android:textColor="@color/ink" android:textStyle="bold" android:layout_marginBottom="10dp"/>
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/title_suivi" android:textSize="24sp" android:textColor="@color/ink" android:textStyle="bold" android:layout_marginBottom="10dp"/>
-    <TextView android:id="@+id/summary" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:textColor="@color/muted" android:layout_marginBottom="10dp" android:background="@drawable/bg_card"/>
-    <TextView android:id="@+id/validation_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textColor="@color/muted" android:layout_marginBottom="10dp"/>
-    <CheckBox android:id="@+id/completed" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/completed_session"/>
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/feeling_label" android:textSize="16sp" android:textColor="@color/ink" android:textStyle="bold" android:layout_marginBottom="10dp" android:layout_marginTop="12dp"/>
-    <EditText android:id="@+id/feeling" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/feeling_hint" android:inputType="textCapSentences|textMultiLine" android:maxLength="300" android:minLines="3" android:gravity="top"/>
-    <Button android:id="@+id/validate" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/validate" android:textAllCaps="false" android:minHeight="48dp"/>
-    <Button android:id="@+id/clear" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/clear_validation" android:textAllCaps="false" android:minHeight="48dp"/>
-    <Button android:id="@+id/back" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/back" android:textAllCaps="false" android:minHeight="48dp"/>
-  </LinearLayout>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@color/background">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView style="@style/StudioLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/step5" />
+        <TextView style="@style/StudioTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/title_suivi" android:layout_marginTop="4dp" android:layout_marginBottom="10dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:background="@drawable/bg_card">
+            <TextView style="@style/StudioCardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/summary" />
+            <TextView style="@style/StudioLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/validation_status" android:layout_marginTop="6dp" />
+            <CheckBox android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/completed" android:text="@string/completed_session" android:minHeight="50dp" />
+            <TextView style="@style/StudioLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/feeling_label" android:labelFor="@id/feeling" android:layout_marginTop="12dp" />
+            <EditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/feeling" android:hint="@string/feeling_hint" android:inputType="textMultiLine|textCapSentences" android:minHeight="50dp" android:textColor="@color/ink" android:textColorHint="@color/muted" android:minLines="2" android:maxLength="300" android:gravity="top" />
+            <TextView style="@style/StudioBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/review_hint" />
+        </LinearLayout>
+        <Button style="@style/StudioPrimary" android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/validate" android:text="@string/validate" android:layout_marginTop="12dp" />
+        <Button style="@style/StudioSecondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/clear" android:text="@string/clear_validation" android:layout_marginTop="8dp" />
+        <Button style="@style/StudioSecondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/back" android:text="@string/back" android:layout_marginTop="8dp" />
+    </LinearLayout>
 </ScrollView>

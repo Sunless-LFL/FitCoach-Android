@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : FitCoach
+ Fichier : bg_hero.xml
+ Description : Identité graphique et habillage des vues
+ Responsable(s) :
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/primary" />
+    <corners android:radius="24dp" />
+</shape>

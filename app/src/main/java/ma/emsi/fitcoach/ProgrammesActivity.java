@@ -10,7 +10,6 @@ package ma.emsi.fitcoach;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.TextView;
 
@@ -37,9 +36,11 @@ public class ProgrammesActivity extends BaseActivity {
         List<DemoData.Program> result = DemoData.filter(
                 getIntent().getIntExtra("GOAL_INDEX", -1),
                 getIntent().getIntExtra("LEVEL_INDEX", -1));
-        ArrayList<String> labels = new ArrayList<>();
+        ArrayList<WorkoutAdapter.Row> labels = new ArrayList<>();
         for (DemoData.Program p : result) {
-            labels.add(getString(p.name));
+            labels.add(new WorkoutAdapter.Row(getString(p.name),
+                    getString(R.string.plan_meta, extra(NIVEAU)), getString(p.description),
+                    WorkoutAdapter.iconForGoal(p.goal)));
         }
 
         TextView count = findViewById(R.id.count);
@@ -51,7 +52,7 @@ public class ProgrammesActivity extends BaseActivity {
 
         // Affichage de la liste avec un ArrayAdapter
         ListView list = findViewById(R.id.list);
-        list.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, labels));
+        list.setAdapter(new WorkoutAdapter(this, labels));
 
         // Sélection d'un programme : ouverture de ses séances
         list.setOnItemClickListener((parent, view, pos, id) -> {

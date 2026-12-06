@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : FitCoach
+ Fichier : ic_pulse.xml
+ Description : Identité graphique et habillage des vues
+ Responsable(s) :
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M2,12h5l3,-7l4,14l3,-7h5" android:fillColor="#00000000" android:strokeColor="@color/accent" android:strokeWidth="2.3" />
+</vector>

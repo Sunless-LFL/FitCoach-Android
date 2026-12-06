@@ -29,16 +29,16 @@ L'initialisation du projet, l'écran d'accueil, les tests finaux et la livraison
 - **Profil** : saisie du nom (obligatoire, contrôlé), choix de l'objectif dans un `Spinner` (Perte de poids, Prise de masse, Endurance) et du niveau avec des `RadioButton` (Débutant, Intermédiaire, Avancé).
 - **Programmes** : filtrage des neuf programmes fictifs (3 objectifs × 3 niveaux) et affichage du programme adapté dans une `ListView`.
 - **Séances** : trois séances par programme, marquées ✓ lorsqu'elles sont validées ; la liste est actualisée au retour du suivi.
-- **Exercices** : trois exercices par séance. Un clic sélectionne l'exercice et bascule son état réalisé / à faire ; un appui long ou le bouton « Actions » ouvre un `PopupMenu` (marquer réalisé, marquer à faire, voir les détails, réinitialiser avec confirmation). Compteur de progression mis à jour à chaque modification.
+- **Exercices** : sept exercices guidés par séance. Un clic sélectionne l'exercice et bascule son état réalisé / à faire ; un appui long ou le bouton « Actions » ouvre un `PopupMenu` (marquer réalisé, marquer à faire, voir les détails, réinitialiser avec confirmation). Compteur de progression mis à jour à chaque modification.
 - **Suivi** : case « Séance réalisée », ressenti facultatif, validation avec récapitulatif dans un `AlertDialog`, annulation de la validation après confirmation.
 - **ActionBar** : titre de chaque écran, flèche de retour et menu d'options « Accueil » (avec confirmation) et « À propos ».
 - **Orientation** : variantes paysage pour Programmes, Séances et Exercices ; état conservé lors de la rotation.
 
-Au total : 9 programmes, 27 séances et 81 exercices fictifs. Les données de suivi restent en mémoire ; la base de données, les traitements asynchrones et les API Android feront l'objet des TP suivants.
+Au total : 9 programmes, 27 séances et 189 étapes guidées. Les données de suivi restent en mémoire ; la base de données, les traitements asynchrones et les API Android feront l'objet des TP suivants.
 
 ## Captures d'écran
 
-Les captures seront ajoutées après l'exécution de l'application sur un appareil Android.
+Le dossier de recette généré dans le cloud contient les captures des écrans vérifiés.
 
 ## Stack technique
 

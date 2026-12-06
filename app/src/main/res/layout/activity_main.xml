@@ -8,12 +8,38 @@
  - Hajmi Aya
  - Moussaid Sara
 -->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
-  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
-    <ImageView android:layout_width="88dp" android:layout_height="88dp" android:layout_gravity="center_horizontal" android:layout_marginTop="24dp" android:layout_marginBottom="24dp" android:src="@drawable/ic_fitcoach" android:contentDescription="@string/brand_desc"/>
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app_name" android:textSize="34sp" android:textColor="@color/ink" android:textStyle="bold" android:layout_marginBottom="10dp" android:gravity="center"/>
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/welcome" android:textSize="22sp" android:textColor="@color/ink" android:textStyle="bold" android:layout_marginBottom="10dp" android:gravity="center"/>
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/intro" android:textSize="17sp" android:textColor="@color/muted" android:layout_marginBottom="10dp" android:gravity="center" android:paddingBottom="16dp"/>
-    <Button android:id="@+id/start" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/start" android:textAllCaps="false" android:minHeight="48dp"/>
-  </LinearLayout>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:background="@color/background">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_hero" android:clipToOutline="true">
+            <ImageView android:layout_width="match_parent" android:layout_height="138dp" android:src="@drawable/track_art" android:scaleType="centerCrop" android:importantForAccessibility="no" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+                <TextView style="@style/StudioLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/hero_kicker" android:textColor="@color/lime" android:letterSpacing="0.10" />
+                <TextView style="@style/StudioTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/welcome" android:textColor="@color/surface" android:textSize="36sp" android:layout_marginTop="4dp" />
+                <TextView style="@style/StudioBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/intro" android:textColor="@color/light" android:layout_marginTop="8dp" />
+            </LinearLayout>
+        </LinearLayout>
+        <Button style="@style/StudioPrimary" android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/start" android:text="@string/start" android:layout_marginTop="12dp" />
+        <TextView style="@style/StudioCardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/home_catalog" android:layout_marginTop="22dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_card" android:padding="12dp" android:layout_marginTop="8dp">
+            <ImageView android:layout_width="44dp" android:layout_height="44dp" android:src="@drawable/ic_strength" android:importantForAccessibility="no" android:padding="9dp" android:background="@drawable/bg_badge" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1" android:layout_marginStart="12dp">
+                <TextView style="@style/StudioCardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/home_force" />
+                <TextView style="@style/StudioBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/goal_strength_note" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_card" android:padding="12dp" android:layout_marginTop="8dp">
+            <ImageView android:layout_width="44dp" android:layout_height="44dp" android:src="@drawable/ic_pulse" android:importantForAccessibility="no" android:padding="9dp" android:background="@drawable/bg_badge" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1" android:layout_marginStart="12dp">
+                <TextView style="@style/StudioCardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/home_cardio" />
+                <TextView style="@style/StudioBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/goal_cardio_note" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_card" android:padding="12dp" android:layout_marginTop="8dp">
+            <ImageView android:layout_width="44dp" android:layout_height="44dp" android:src="@drawable/ic_route" android:importantForAccessibility="no" android:padding="9dp" android:background="@drawable/bg_badge" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1" android:layout_marginStart="12dp">
+                <TextView style="@style/StudioCardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/home_run" />
+                <TextView style="@style/StudioBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/goal_run_note" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
 </ScrollView>

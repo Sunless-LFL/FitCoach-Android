@@ -21,4 +21,4 @@ FitCoach est un projet académique collaboratif (EMSI, 4IIR G6, 2026–2027). La
 | `menu_options.xml`, `menu_exercise.xml` | Hajmi Aya, Moussaid Sara |
 | `colors.xml`, `strings.xml`, `themes.xml` | Hajmi Aya, Moussaid Sara |
 
-Total : 25 fichiers (8 Java, 17 XML). L'historique Git est publié depuis le compte d'Iyad Benchagra ; il ne reflète pas à lui seul la contribution de chaque membre, qui est établie par ce tableau et par les en-têtes des fichiers.
+Les nouvelles cartes de liste utilisent WorkoutAdapter.java (listes et filtrage). Le layout row_workout.xml, les boutons, les formes et les icônes suivent la répartition des ressources graphiques ci-dessus.

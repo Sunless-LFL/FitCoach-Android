@@ -1,0 +1,120 @@
+"""Device acceptance checks for the packaged FitCoach APK, using Android's UI hierarchy."""
+import re
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+OUT = Path("recette")
+OUT.mkdir(exist_ok=True)
+PKG = "ma.emsi.fitcoach"
+events = []
+
+def adb(*args):
+    return subprocess.check_output(["adb", *args], timeout=35)
+
+def shell(*args):
+    return adb("shell", *args).decode("utf-8", "replace")
+
+def hierarchy():
+    shell("uiautomator", "dump", "/sdcard/fitcoach-test.xml")
+    return ET.fromstring(adb("exec-out", "cat", "/sdcard/fitcoach-test.xml"))
+
+def find(key, text=None, exact=False):
+    for _ in range(4):
+        for n in hierarchy().iter("node"):
+            if key and n.get("resource-id") != (key if ":" in key else PKG + ":id/" + key):
+                continue
+            if text is not None:
+                value = n.get("text", "")
+                if not (value == text if exact else text in value):
+                    continue
+            return n
+        time.sleep(.35)
+    raise AssertionError(f"Missing visible node {key} {text!r}")
+
+def bounds(node):
+    return list(map(int, re.findall(r"\d+", node.attrib["bounds"])))
+
+def tap(key=None, text=None):
+    x1,y1,x2,y2 = bounds(find(key,text))
+    assert x2>x1 and y2>y1
+    shell("input","tap",str((x1+x2)//2),str((y1+y2)//2))
+
+def check(name):
+    events.append(name)
+    (OUT/"checks.txt").write_text("\n".join(events)+"\n",encoding="utf8")
+    print("PASS",name,flush=True)
+
+def shot(name):
+    (OUT/(name+".png")).write_bytes(adb("exec-out","screencap","-p"))
+
+def back():
+    shell("input","keyevent","4")
+
+def rotate(value):
+    shell("settings","put","system","accelerometer_rotation","0")
+    shell("settings","put","system","user_rotation",str(value))
+    time.sleep(1)
+
+def go_bottom():
+    x1,y1,x2,y2=bounds(next(n for n in hierarchy().iter("node") if n.get("class")=="android.widget.ScrollView"))
+    shell("input","swipe",str((x1+x2)//2),str(y2-20),str((x1+x2)//2),str(y1+20),"400")
+
+def test():
+    shell("wm","size","1080x1920")
+    shell("wm","density","420")
+    shell("settings","put","secure","show_ime_with_hard_keyboard","0")
+    rotate(0)
+    adb("install","-r","FitCoach-debug.apk")
+    shell("pm","clear",PKG)
+    shell("logcat","-c")
+    shell("am","start","-W","-n",PKG+"/.MainActivity")
+    find("start");shot("01-accueil");tap("start")
+    find("name");shot("02-profil");go_bottom();tap("next")
+    find("name");check("Le profil vide reste sur le formulaire.")
+    tap("name");shell("input","text","Sara")
+    if "mInputShown=true" in shell("dumpsys","input_method") or "mIsInputViewShown=true" in shell("dumpsys","input_method"):
+        back()
+    go_bottom();tap("next")
+    find("row_title","Découverte");shot("03-programme")
+    check("Le profil débutant ouvre le programme correspondant.")
+    tap("row_title")
+    find("row_title","Cardio léger");shot("04-seances");tap("row_title","Cardio léger")
+    find("progress","0 / 7");shot("05-circuit");tap("row_title")
+    find("progress","1 / 7");rotate(1)
+    find("progress","1 / 7")
+    lx,ly,rx,ry=bounds(find("list"))
+    assert lx>0 and rx>lx and ry>ly
+    shot("06-circuit-paysage");rotate(0)
+    find("progress","1 / 7");tap("actions");tap(text="Voir les détails")
+    find("android:id/message","Déroulez");shot("07-technique");tap("android:id/button1")
+    check("Sélection, progression, rotation et fiche technique vérifiées.")
+    tap("actions");tap(text="Réinitialiser");tap("android:id/button2")
+    find("progress","1 / 7");tap("actions");tap(text="Réinitialiser");tap("android:id/button1")
+    find("progress","0 / 7");check("Le compteur respecte l’annulation et la confirmation de remise à zéro.")
+    tap("follow");find("completed");tap("validate");find("completed")
+    tap("completed");tap("feeling");shell("input","text","Bon%stravail")
+    if "mInputShown=true" in shell("dumpsys","input_method") or "mIsInputViewShown=true" in shell("dumpsys","input_method"):
+        back()
+    go_bottom();tap("validate");find("android:id/message","Bon travail");tap("android:id/button1")
+    find("validation_status","validée");shot("08-bilan");back();find("progress");back()
+    find("row_meta","validée");check("Le ressenti et la validation reviennent dans la liste des séances.")
+    tap("row_title","Cardio léger");tap("follow");find("feeling","Bon travail");go_bottom()
+    tap("clear");tap("android:id/button1");assert find("completed").get("checked")=="false"
+    check("La séance peut être rouverte et sa validation retirée.")
+    logs=shell("logcat","-d","-s","FitCoachLifecycle:D","AndroidRuntime:E")
+    (OUT/"lifecycle.txt").write_text(logs,encoding="utf8")
+    assert "FATAL EXCEPTION" not in logs
+    for callback in ("onStart","onResume","onPause","onStop","onDestroy"):
+        assert "Exercices "+callback in logs,callback
+    check("Les cinq rappels du cycle de vie sont observés et aucun crash AndroidRuntime n’est journalisé.")
+
+if __name__=="__main__":
+    try:
+        test()
+    except Exception:
+        shot("echec")
+        (OUT/"hierarchie.xml").write_bytes(ET.tostring(hierarchy(),encoding="utf-8"))
+        raise
+

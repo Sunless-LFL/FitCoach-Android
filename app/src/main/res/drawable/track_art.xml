@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : FitCoach
+ Fichier : track_art.xml
+ Description : Identité graphique et habillage des vues
+ Responsable(s) :
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="360dp" android:height="150dp" android:viewportWidth="360" android:viewportHeight="150">
+    <path android:pathData="M0,0h360v150h-360z" android:fillColor="@color/primary" />
+    <group android:rotation="-18" android:pivotX="180" android:pivotY="75">
+        <path android:pathData="M100,-6 H262 A87.5,87.5 0,0 1,262,169 H100 A87.5,87.5 0,0 1,100,-6 Z" android:fillColor="#00000000" android:strokeColor="@color/purple" android:strokeWidth="2" />
+        <path android:pathData="M100,4 H262 A77.5,77.5 0,0 1,262,159 H100 A77.5,77.5 0,0 1,100,4 Z" android:fillColor="#00000000" android:strokeColor="@color/purple" android:strokeWidth="2" />
+        <path android:pathData="M100,14 H262 A67.5,67.5 0,0 1,262,149 H100 A67.5,67.5 0,0 1,100,14 Z" android:fillColor="#00000000" android:strokeColor="@color/lime" android:strokeWidth="5" />
+        <path android:pathData="M100,24 H262 A57.5,57.5 0,0 1,262,139 H100 A57.5,57.5 0,0 1,100,24 Z" android:fillColor="#00000000" android:strokeColor="@color/purple" android:strokeWidth="2" />
+        <path android:pathData="M100,34 H262 A47.5,47.5 0,0 1,262,129 H100 A47.5,47.5 0,0 1,100,34 Z" android:fillColor="#00000000" android:strokeColor="@color/purple" android:strokeWidth="2" />
+        <path android:pathData="M182,2 v15 M197,12 v15 M212,22 v15 M227,32 v15" android:fillColor="#00000000" android:strokeColor="@color/coral" android:strokeWidth="6" />
+    </group>
+</vector>

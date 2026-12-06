@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : FitCoach
+ Fichier : ic_strength.xml
+ Description : Identité graphique et habillage des vues
+ Responsable(s) :
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M3,10h2v4H3z M5,6h3v12H5z M8,11h8v2H8z M16,6h3v12h-3z M19,10h2v4h-2z" android:fillColor="@color/accent" />
+</vector>

@@ -8,6 +8,18 @@
  - Moussaid Sara
 -->
 <resources>
-    <color name="primary">#146C5A</color><color name="primary_dark">#0D473B</color><color name="accent">#137A67</color>
-    <color name="background">#F4F8F6</color><color name="surface">#FFFFFF</color><color name="ink">#17362E</color><color name="muted">#526B63</color><color name="border">#D4E2DC</color>
+    <color name="primary">#202039</color>
+    <color name="primary_dark">#18182A</color>
+    <color name="accent">#5D49C6</color>
+    <color name="background">#F7F6FB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="ink">#1B1B31</color>
+    <color name="muted">#55556B</color>
+    <color name="border">#DEDFEB</color>
+    <color name="lime">#DAFF61</color>
+    <color name="purple">#B7A7FF</color>
+    <color name="lilac">#ECE8FF</color>
+    <color name="coral">#FF856C</color>
+    <color name="navy">#323153</color>
+    <color name="light">#F5F2FF</color>
 </resources>

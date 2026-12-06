@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Projet : FitCoach
+ Fichier : bg_badge.xml
+ Description : Identité graphique et habillage des vues
+ Responsable(s) :
+ - Hajmi Aya
+ - Moussaid Sara
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/lilac" />
+    <corners android:radius="13dp" />
+</shape>

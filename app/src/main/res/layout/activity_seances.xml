@@ -7,10 +7,12 @@
  - Hajmi Aya
  - Moussaid Sara
 -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="20dp">
-  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/step3" android:textSize="12sp" android:textColor="@color/ink" android:textStyle="bold" android:layout_marginBottom="10dp"/>
-  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/session_intro" android:textSize="23sp" android:textColor="@color/ink" android:textStyle="bold" android:layout_marginBottom="10dp"/>
-  <TextView android:id="@+id/summary" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" android:textColor="@color/muted" android:layout_marginBottom="10dp" android:background="@drawable/bg_card"/>
-  <ListView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:background="@drawable/bg_card" android:dividerHeight="1dp" android:choiceMode="singleChoice"/>
-  <Button android:id="@+id/back" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/back" android:textAllCaps="false" android:minHeight="48dp"/>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp" android:background="@color/background">
+    <TextView style="@style/StudioLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/step3" />
+    <TextView style="@style/StudioTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/session_intro" android:layout_marginTop="4dp" android:layout_marginBottom="10dp" />
+    <TextView style="@style/StudioBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/summary" android:maxLines="2" android:ellipsize="end" />
+    <ListView android:layout_width="match_parent" android:layout_height="0dp" android:id="@+id/list" android:divider="@android:color/transparent" android:dividerHeight="8dp" android:listSelector="@android:color/transparent" android:choiceMode="none" android:layout_weight="1" android:layout_marginTop="10dp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="8dp">
+        <Button style="@style/StudioSecondary" android:layout_width="0dp" android:layout_height="wrap_content" android:id="@+id/back" android:text="@string/back" android:layout_weight="1" android:layout_marginEnd="4dp" />
+    </LinearLayout>
 </LinearLayout>
