@@ -11,7 +11,7 @@
     <TextView style="@style/StudioLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/step3" />
     <TextView style="@style/StudioTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/session_intro" android:layout_marginTop="6dp" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/header" android:orientation="vertical" android:background="@drawable/bg_goal_burn" android:padding="18dp" android:layout_marginTop="14dp">
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/summary" android:textColor="#FFFFFF" android:textSize="20sp" android:fontFamily="sans-serif-black" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/summary" android:textColor="@color/white" android:textSize="20sp" android:fontFamily="sans-serif-black" />
         <TextView style="@style/StudioBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/program_desc" android:textColor="@color/white_70" android:textSize="14sp" android:layout_marginTop="4dp" />
         <TextView style="@style/StudioStatLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/week_progress" android:layout_marginTop="14dp" />
         <ProgressBar style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="8dp" android:id="@+id/week_meter" android:progressDrawable="@drawable/progress_track" android:layout_marginTop="6dp" />

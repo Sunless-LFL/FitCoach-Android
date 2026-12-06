@@ -5,18 +5,18 @@ Références : TP1-Android.pdf (3 pages) et fiche de conception Android `FitCoac
 | Exigence | Emplacement | État |
 |---|---|---|
 | Projet Android Java/XML | Gradle, Manifest, 6 activités, layouts XML | Implémenté. Projet non généré par l'assistant « Empty Views Activity » ; structure alignée sur les exemples du cours (`AppCompatActivity`, dépendance AppCompat) |
-| En-têtes d'identification | Les 9 Java et 27 XML | Format du modèle du TP ; responsables selon la répartition de la fiche de conception (§ 6.1) |
+| En-têtes d'identification | Les 9 Java et 59 XML | Format du modèle du TP ; responsables selon la répartition de la fiche de conception (§ 6.1) |
 | Composants graphiques | TextView, EditText, Button, ImageView, RadioButton, CheckBox, Spinner, ListView | Implémenté |
 | Conteneurs | LinearLayout (portrait et paysage), ScrollView | Implémenté |
 | Données fictives, ArrayAdapter | DemoData (tableaux et collections), Profil (Spinner), Programmes, Séances, Exercices (ListView) | Implémenté |
 | Sélection, affichage et actualisation | Exercices (`notifyDataSetChanged`), Séances (`onResume`), Suivi | Implémenté |
 | Intent, extras et retour | BaseActivity (`next`, `extra`), six activités, bouton Retour, flèche de l'ActionBar | Implémenté |
-| Textes, couleurs, drawable, shape, thème | strings.xml, colors.xml, `bg_card.xml`, `ic_fitcoach.xml`, themes.xml (`Theme.AppCompat.Light`) | Implémenté |
+| Textes, couleurs, drawable, shape, thème | strings.xml (interface en français), colors.xml (toutes les couleurs centralisées), formes et dégradés (`bg_card.xml`, `bg_goal_*.xml`…), icônes vectorielles, animations, themes.xml (`Theme.AppCompat`, sombre) | Implémenté |
 | ActionBar et menu d'options (2 actions) | BaseActivity, `menu_options.xml` (Accueil, À propos) | Implémenté |
 | PopupMenu et AlertDialog | ExercicesActivity, SuiviActivity, BaseActivity | Implémenté |
 | DatePickerDialog / TimePickerDialog | Rendez-vous et planification : fonctionnalités futures de la conception | Non applicable au prototype |
 | Cycle de vie et rotation | ExercicesActivity (Logcat, Bundle) | Implémenté, rotation à tester sur appareil |
-| APK et dépôt GitHub | APK debug compilé par GitHub Actions ; dépôt GitHub privé | Recette sur appareil, publication et remise à réaliser |
+| APK et dépôt GitHub | APK debug compilé et testé sur émulateur par GitHub Actions ; dépôt GitHub privé ; release `tp1-v1.1` | Implémenté ; recette automatisée réussie, version validée manuellement sur Appetize.io (Pixel 7, Android 13) |
 
 ## Recette de la version 1.1
 
@@ -61,7 +61,7 @@ En tête du relevé, indiquer : date, testeur, modèle de l'appareil ou de l'ém
 | T19 | Programmes : bouton « Modifier mon profil », changer d'objectif ou de niveau, Continuer | Retour au profil avec les saisies conservées ; nouveau programme correspondant au nouveau choix | Non exécuté |
 | T20 | Exercices, sans sélectionner de ligne : Actions → Marquer comme réalisé, puis Voir les détails | Toast « Sélectionnez un exercice dans la liste. » ; aucune modification ni boîte de détails | Non exécuté |
 
-**Bilan appareil : 0 exécuté sur 20.** Un APK debug a été compilé (voir ci-dessous) mais n'a encore été installé sur aucun appareil. Compléter la dernière colonne avec le comportement réellement observé, le statut réussi/échoué et la preuve disponible (capture, extrait Logcat).
+Cette grille est le relevé historique de la version 1.0, conservé pour référence : sa dernière colonne n'a pas été complétée scénario par scénario. Les résultats de la version 1.1 sont ceux de la recette automatisée (section « Refonte graphique et programmes réalistes ») et de la validation manuelle de l'application sur Appetize.io (Pixel 7, Android 13) par le groupe le 6 décembre 2026.
 
 **Points à observer après la migration vers AppCompat :** ActionBar sombre avec le titre de chaque écran, flèche de retour (absente sur l'accueil), menu à trois points avec Accueil et À propos, couleurs des boutons, cases et boutons radio, présentation des AlertDialog. Le code et le thème ont été adaptés sans pouvoir être affichés sur un appareil.
 

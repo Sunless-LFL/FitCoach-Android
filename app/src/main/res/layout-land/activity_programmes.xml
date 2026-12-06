@@ -13,7 +13,7 @@
     <TextView style="@style/StudioTitle" android:textSize="24sp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/program_intro" android:layout_marginTop="6dp" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/header" android:orientation="vertical" android:background="@drawable/bg_goal_burn" android:padding="18dp" android:layout_marginTop="14dp">
         <TextView style="@style/StudioStatLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/count" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/summary" android:textColor="#FFFFFF" android:textSize="17sp" android:fontFamily="sans-serif-medium" android:layout_marginTop="6dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/summary" android:textColor="@color/white" android:textSize="17sp" android:fontFamily="sans-serif-medium" android:layout_marginTop="6dp" />
     </LinearLayout>
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="16dp" android:layout_marginTop="12dp">
         <TextView style="@style/StudioLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/week_title" />
