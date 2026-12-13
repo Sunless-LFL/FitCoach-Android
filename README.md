@@ -1,5 +1,17 @@
 # FitCoach
 
+## Du profil au bilan
+
+```mermaid
+flowchart LR
+  A[Profil] --> B[DemoData] --> C[Programme]
+  C --> D[Séance] --> E[Exercices] --> F[Suivi en mémoire]
+```
+
+<p><img width="30%" alt="Accueil" src="docs/captures/01-accueil.png"> <img width="30%" alt="Circuit" src="docs/captures/05-circuit.png"> <img width="30%" alt="Bilan" src="docs/captures/08-bilan.png"></p>
+
+**Vérification rapide** · Avec Python 3.10+ et le JDK 17, lancer `python scripts/check_catalog.py` depuis la racine. La vérification mesure 9 programmes, 27 séances et 216 prescriptions dans cette version. Elle utilise les identifiants de chaînes XML et un substitut de Context. La recette sur émulateur reste nécessaire pour les écrans et la navigation.
+
 [![Android CI](https://github.com/Sunless-LFL/FitCoach-Android/actions/workflows/android-build.yml/badge.svg)](https://github.com/Sunless-LFL/FitCoach-Android/actions/workflows/android-build.yml)
 
 **FitCoach** est une application Android de coaching sportif écrite en **Java** avec des interfaces **XML**. L'utilisateur saisit son profil (nom, objectif, niveau), reçoit un programme d'entraînement adapté, parcourt ses séances, coche les exercices réalisés et valide chaque séance avec son ressenti.

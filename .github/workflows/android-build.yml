@@ -43,6 +43,9 @@ jobs:
       - name: Show Gradle and Java versions
         run: ./gradlew --version
 
+      - name: Check catalogue invariants
+        run: python3 scripts/check_catalog.py
+
       - name: Build debug APK
         run: ./gradlew :app:assembleDebug --stacktrace
 
