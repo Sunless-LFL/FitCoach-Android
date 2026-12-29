@@ -1,7 +1,7 @@
 /*
 * Projet : FitCoach
 * Fichier : ProfilActivity.java
-* Description : Saisie, contrôle et transmission du profil
+* Description : Saisie, contrôle, enregistrement et transmission du profil
 * Responsable(s) :
 * - Benchagra Iyad
 * - Hajmi Aya
@@ -34,6 +34,15 @@ public class ProfilActivity extends BaseActivity {
         adapter.setDropDownViewResource(R.layout.spinner_dropdown);
         goal.setAdapter(adapter);
 
+        // Reprise du dernier profil enregistré dans la base (après rotation, Android restaure la saisie)
+        DemoData.Profile saved = database().getLastProfile();
+        if (savedInstanceState == null && saved != null) {
+            name.setText(saved.name);
+            goal.setSelection(saved.goal);
+            levels.check(saved.level == 2 ? R.id.level_advanced
+                    : saved.level == 1 ? R.id.level_intermediate : R.id.level_beginner);
+        }
+
         findViewById(R.id.next).setOnClickListener(v -> {
             // Validation : le nom est obligatoire
             String n = name.getText().toString().trim();
@@ -59,8 +68,12 @@ public class ProfilActivity extends BaseActivity {
                     getString(R.string.advanced)
             };
 
+            // Enregistrement du profil dans la base
+            int profileId = database().saveProfile(n, goal.getSelectedItemPosition(), level);
+
             // Transmission du profil à l'écran des programmes
             Intent i = next(ProgrammesActivity.class);
+            i.putExtra(PROFIL_ID, profileId);
             i.putExtra(NOM, n);
             i.putExtra(OBJECTIF, goal.getSelectedItem().toString());
             i.putExtra(NIVEAU, labels[level]);

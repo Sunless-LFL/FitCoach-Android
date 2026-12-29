@@ -8,7 +8,8 @@ Références : TP1-Android.pdf (3 pages) et fiche de conception Android `FitCoac
 | En-têtes d'identification | Les 9 Java et 59 XML | Format du modèle du TP ; responsables selon la répartition de la fiche de conception (§ 6.1) |
 | Composants graphiques | TextView, EditText, Button, ImageView, RadioButton, CheckBox, Spinner, ListView | Implémenté |
 | Conteneurs | LinearLayout (portrait et paysage), ScrollView | Implémenté |
-| Données fictives, ArrayAdapter | DemoData (tableaux et collections), Profil (Spinner), Programmes, Séances, Exercices (ListView) | Implémenté |
+| Base de données SQLite | DatabaseHelper (`SQLiteOpenHelper`), `fitcoach.db`, 7 tables, CRUD | Implémenté (version 1.2) |
+| Données fictives, ArrayAdapter | CatalogueInitial inséré dans SQLite, Profil (Spinner), Programmes, Séances, Exercices (ListView) | Implémenté |
 | Sélection, affichage et actualisation | Exercices (`notifyDataSetChanged`), Séances (`onResume`), Suivi | Implémenté |
 | Intent, extras et retour | BaseActivity (`next`, `extra`), six activités, bouton Retour, flèche de l'ActionBar | Implémenté |
 | Textes, couleurs, drawable, shape, thème | strings.xml (interface en français), colors.xml (toutes les couleurs centralisées), formes et dégradés (`bg_card.xml`, `bg_goal_*.xml`…), icônes vectorielles, animations, themes.xml (`Theme.AppCompat`, sombre) | Implémenté |
@@ -17,6 +18,24 @@ Références : TP1-Android.pdf (3 pages) et fiche de conception Android `FitCoac
 | DatePickerDialog / TimePickerDialog | Rendez-vous et planification : fonctionnalités futures de la conception | Non applicable au prototype |
 | Cycle de vie et rotation | ExercicesActivity (Logcat, Bundle) | Implémenté, rotation à tester sur appareil |
 | APK et dépôt GitHub | APK debug compilé et testé sur émulateur par GitHub Actions ; dépôt GitHub privé ; release `tp1-v1.1` | Implémenté ; recette automatisée réussie, version validée manuellement sur Appetize.io (Pixel 7, Android 13) |
+
+## Version 1.2 : base de données SQLite (29 décembre 2026)
+
+Tests exécutés sur le poste de développement avec l'APK debug 1.2 et un émulateur Android 11 (API 30, x86_64, 1080 × 1920).
+
+| Vérification | Résultat observé |
+|---|---|
+| Création de la base | Au premier lancement : 9 programmes, 27 séances, 62 exercices, 216 prescriptions ; `integrity_check` et `foreign_key_check` sans erreur |
+| Fidélité du catalogue | Contenu de `fitcoach.db` identique au catalogue de la version 1.1 (252 lignes comparées : textes, ordre, séries, répétitions, durées, repos) |
+| Filtrage | Les neuf combinaisons objectif / niveau affichent le programme attendu, identique au résultat de la requête SQL |
+| Persistance | Après arrêt complet : profil prérempli, 2 / 7 exercices cochés, séance validée et ressenti retrouvés |
+| Doublons | Cinq lancements : catalogue identique, un seul profil |
+| Contraintes | Clé étrangère inexistante, suivi en double, nom de profil en double, objectif hors limites et coche en double refusés |
+| `onUpgrade()` | APK d'essai avec `DATABASE_VERSION = 2` installé par-dessus : tables recréées, catalogue complet, suivis effacés comme prévu, aucun crash |
+| Recette de l'interface | `docs/android_smoke.py` : parcours complet réussi, rotation comprise, aucun crash. Seule adaptation : le champ du nom, désormais prérempli, est vidé avant la saisie |
+| Android Lint | 0 erreur |
+
+Preuves : dossier `recette/` du ZIP de remise (`database_checks.txt`, `checks.txt`, copie de `fitcoach.db`, captures 11 à 14 après redémarrage).
 
 ## Recette de la version 1.1
 

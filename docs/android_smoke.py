@@ -84,9 +84,17 @@ def hide_keyboard():
     if "mInputShown=true" in ime or "mIsInputViewShown=true" in ime:
         back()
 
+def fill_name(name):
+    # Le dernier profil enregistré est repris : le champ est vidé avant la saisie
+    old = find("name").get("text", "")
+    tap("name")
+    shell("input","keyevent","KEYCODE_MOVE_END")
+    if old: shell("input","keyevent",*["KEYCODE_DEL"]*(len(old)+1))
+    shell("input","text",name);hide_keyboard()
+
 def explore(name, goal, level, program, sessions, prefix):
     find("start");tap("start")
-    find("name");tap("name");shell("input","text",name);hide_keyboard()
+    fill_name(name)
     tap("goal");tap(text=goal)
     tap(level);go_bottom();tap("next")
     find("row_title",program);shot(prefix+"-programme");tap("row_title",program)

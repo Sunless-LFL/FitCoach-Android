@@ -103,7 +103,9 @@ jobs:
           arch: x86_64
           target: default
           disable-animations: true
-          script: python3 docs/android_smoke.py
+          script: |
+            python3 docs/android_smoke.py
+            python3 docs/android_database_check.py
 
       - name: Upload device evidence
         if: always()

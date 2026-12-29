@@ -31,6 +31,7 @@ public class ExercicesActivity extends BaseActivity {
 
     private DemoData.Session session;
     private DemoData.Record record;
+    private int profileId;
     private WorkoutAdapter adapter;
     private final ArrayList<WorkoutAdapter.Row> labels = new ArrayList<>();
     private int selected = -1; // position de l'exercice sélectionné
@@ -47,29 +48,26 @@ public class ExercicesActivity extends BaseActivity {
 
         int pid = getIntent().getIntExtra(PID, -1);
         int sid = getIntent().getIntExtra(SID, -1);
-        session = DemoData.session(pid, sid);
-        if (session == null) {
+        profileId = getIntent().getIntExtra(PROFIL_ID, -1);
+        DemoData.Program program = database().getProgramme(pid);
+        session = database().getSession(sid);
+        if (program == null || session == null) {
             finish();
             return;
         }
-        paintHeader(DemoData.program(pid).goal, savedInstanceState == null);
-        record = DemoData.record(extra(NOM), pid, sid);
+        paintHeader(program.goal, savedInstanceState == null);
 
-        // Restauration après rotation : sélection et exercices réalisés
+        // Exercices déjà réalisés, relus dans la base
+        record = database().getProgress(profileId, session.id);
+
+        // Restauration de la sélection après rotation
         if (savedInstanceState != null) {
             selected = savedInstanceState.getInt("selected", -1);
-            int[] done = savedInstanceState.getIntArray("done");
-            if (done != null) {
-                record.done.clear();
-                for (int n : done) {
-                    record.done.add(n);
-                }
-            }
         }
 
         // En-tête : séance, durée, nombre d'exercices et de séries
         ((TextView) findViewById(R.id.session_label)).setText(
-                getString(R.string.session_badge, sid + 1, getString(session.difficulty)));
+                getString(R.string.session_badge, session.position, getString(session.difficultyLabel())));
         ((TextView) findViewById(R.id.summary)).setText(extra(SEANCE));
         ((TextView) findViewById(R.id.stat_time)).setText(getString(R.string.stat_minutes, session.minutes()));
         ((TextView) findViewById(R.id.stat_count)).setText(String.valueOf(session.exercises.length));
@@ -84,10 +82,8 @@ public class ExercicesActivity extends BaseActivity {
         // Clic court : sélectionne l'exercice et inverse son état réalisé / à faire
         list.setOnItemClickListener((parent, view, pos, id) -> {
             selected = pos;
-            boolean nowDone = record.done.add(pos);
-            if (!nowDone) {
-                record.done.remove(pos);
-            }
+            boolean nowDone = !record.done.contains(session.exercises[pos].id);
+            markDone(session.exercises[pos], nowDone);
             refresh(true);
             pop(view.findViewById(R.id.row_end));
             if (nowDone && record.done.size() == session.exercises.length) {
@@ -105,6 +101,12 @@ public class ExercicesActivity extends BaseActivity {
 
         findViewById(R.id.actions).setOnClickListener(this::showActions);
         findViewById(R.id.follow).setOnClickListener(v -> startActivity(next(SuiviActivity.class)));
+    }
+
+    // Enregistre l'état d'un exercice dans la base, puis relit le suivi
+    private void markDone(DemoData.Move move, boolean done) {
+        database().setExerciseDone(profileId, session.id, move.id, done);
+        record = database().getProgress(profileId, session.id);
     }
 
     // Petite animation de rebond sur l'indicateur coché
@@ -125,10 +127,10 @@ public class ExercicesActivity extends BaseActivity {
         labels.clear();
         for (int i = 0; i < session.exercises.length; i++) {
             DemoData.Move move = session.exercises[i];
-            boolean done = record.done.contains(i);
+            boolean done = record.done.contains(move.id);
             String meta = getString(R.string.move_meta, i + 1, getString(move.typeLabel()),
                     getString(done ? R.string.move_state_done : R.string.move_state_todo));
-            WorkoutAdapter.Row row = new WorkoutAdapter.Row(getString(move.name), meta, getString(move.cue),
+            WorkoutAdapter.Row row = new WorkoutAdapter.Row(move.name, meta, move.cue,
                     WorkoutAdapter.iconForType(move.type), WorkoutAdapter.colorForType(this, move.type));
             row.dose = move.dose(this);
             row.chips(move.restLabel(this), getString(R.string.duration_chip, move.minutes()));
@@ -173,7 +175,8 @@ public class ExercicesActivity extends BaseActivity {
                         .setMessage(R.string.reset_confirm)
                         .setNegativeButton(R.string.cancel, null)
                         .setPositiveButton(R.string.confirm, (d, w) -> {
-                            record.done.clear();
+                            database().resetExercises(profileId, session.id);
+                            record = database().getProgress(profileId, session.id);
                             refresh(true);
                         })
                         .show();
@@ -187,15 +190,15 @@ public class ExercicesActivity extends BaseActivity {
             }
 
             if (id == R.id.action_done) {
-                record.done.add(selected);
+                markDone(session.exercises[selected], true);
             } else if (id == R.id.action_todo) {
-                record.done.remove(selected);
+                markDone(session.exercises[selected], false);
             } else if (id == R.id.action_details) {
                 // Fiche technique : consigne, prescription complète et conseil du coach
                 DemoData.Move move = session.exercises[selected];
                 new AlertDialog.Builder(this)
-                        .setTitle(getString(move.name))
-                        .setMessage(getString(R.string.details_cue, getString(move.cue),
+                        .setTitle(move.name)
+                        .setMessage(getString(R.string.details_cue, move.cue,
                                 move.prescription(this), getString(move.tip())))
                         .setPositiveButton(R.string.ok, null)
                         .show();
@@ -208,19 +211,11 @@ public class ExercicesActivity extends BaseActivity {
         popup.show();
     }
 
-    // Sauvegarde de l'état avant la recréation de l'activité (rotation)
+    // Sauvegarde de la sélection avant la recréation de l'activité (rotation)
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putInt("selected", selected);
-        if (record != null) {
-            int[] items = new int[record.done.size()];
-            int i = 0;
-            for (int n : record.done) {
-                items[i++] = n;
-            }
-            outState.putIntArray("done", items);
-        }
     }
 
     // Méthodes du cycle de vie, tracées dans Logcat avec le tag FitCoachLifecycle

@@ -14,7 +14,7 @@ FitCoach est un projet académique collaboratif (EMSI, 4IIR G6, 2026–2027). La
 |---|---|
 | `MainActivity.java`, `activity_main.xml`, `AndroidManifest.xml` | Benchagra Iyad, Hajmi Aya, Moussaid Sara |
 | `BaseActivity.java`, `ProfilActivity.java`, `SuiviActivity.java` | Benchagra Iyad, Hajmi Aya |
-| `ProgrammesActivity.java`, `SeancesActivity.java`, `ExercicesActivity.java`, `DemoData.java` | Moussaid Sara, Benchagra Iyad |
+| `ProgrammesActivity.java`, `SeancesActivity.java`, `ExercicesActivity.java`, `DemoData.java`, `CatalogueInitial.java`, `DatabaseHelper.java` | Moussaid Sara, Benchagra Iyad |
 | Layouts `activity_profil`, `activity_programmes`, `activity_seances`, `activity_exercices`, `activity_suivi` (portrait) | Hajmi Aya, Moussaid Sara |
 | Layouts `activity_programmes`, `activity_seances`, `activity_exercices` (paysage) | Hajmi Aya, Moussaid Sara |
 | `bg_card.xml`, `ic_fitcoach.xml` | Hajmi Aya, Moussaid Sara |
