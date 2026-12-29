@@ -43,12 +43,12 @@ public class ProgrammesActivity extends BaseActivity {
             ((TextView) findViewById(R.id.tip)).setText(WEEK_TIPS[goal]);
         }
 
-        // Filtrage des programmes selon l'objectif et le niveau choisis
-        List<DemoData.Program> result = DemoData.filter(goal, level);
+        // Filtrage des programmes par une requête SQL sur l'objectif et le niveau choisis
+        List<DemoData.Program> result = database().getProgrammes(goal, level);
         ArrayList<WorkoutAdapter.Row> labels = new ArrayList<>();
         for (DemoData.Program p : result) {
-            WorkoutAdapter.Row row = new WorkoutAdapter.Row(getString(p.name),
-                    getString(R.string.plan_meta, extra(NIVEAU)), getString(p.description),
+            WorkoutAdapter.Row row = new WorkoutAdapter.Row(p.name,
+                    getString(R.string.plan_meta, extra(NIVEAU)), p.description,
                     WorkoutAdapter.iconForGoal(p.goal), WorkoutAdapter.colorForGoal(this, p.goal));
             labels.add(row.chips(
                     getString(R.string.plan_week, DemoData.time(this, p.minutes() * 60)),
@@ -70,7 +70,7 @@ public class ProgrammesActivity extends BaseActivity {
         list.setOnItemClickListener((parent, view, pos, id) -> {
             DemoData.Program p = result.get(pos);
             Intent i = next(SeancesActivity.class);
-            i.putExtra(PROGRAMME, getString(p.name));
+            i.putExtra(PROGRAMME, p.name);
             i.putExtra(PID, p.id);
             startActivity(i);
         });

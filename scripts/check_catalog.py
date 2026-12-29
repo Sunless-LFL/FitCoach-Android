@@ -1,4 +1,4 @@
-"""Run the real Java catalogue with resource IDs and a compile-only Android stub."""
+"""Run the catalogue inserted into SQLite with resource IDs and a compile-only Android stub."""
 from pathlib import Path
 from subprocess import run
 from tempfile import TemporaryDirectory
@@ -14,7 +14,8 @@ with TemporaryDirectory() as tmp:
                                 + fields + "}}")
     (root / "Context.java").write_text(
         "package android.content; public class Context {"
-        "public String getString(int id, Object... args){throw new AssertionError();}}")
+        "public String getString(int id, Object... args){return \"text\" + id;}}")
     run(["javac", "-encoding", "UTF-8", "-d", tmp, root / "R.java", root / "Context.java",
-         source / "java/ma/emsi/fitcoach/DemoData.java", "scripts/CatalogCheck.java"], check=True)
+         source / "java/ma/emsi/fitcoach/DemoData.java",
+         source / "java/ma/emsi/fitcoach/CatalogueInitial.java", "scripts/CatalogCheck.java"], check=True)
     run(["java", "-cp", tmp, "ma.emsi.fitcoach.CatalogCheck"], check=True)

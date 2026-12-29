@@ -21,10 +21,11 @@ public class MainActivity extends BaseActivity {
         setContentView(R.layout.activity_main);
         configure(R.string.title_main);
 
-        // Chiffres clés du catalogue, calculés à partir des données
-        ((TextView) findViewById(R.id.stat_programs)).setText(String.valueOf(DemoData.programCount()));
-        ((TextView) findViewById(R.id.stat_sessions)).setText(String.valueOf(DemoData.sessionCount()));
-        ((TextView) findViewById(R.id.stat_moves)).setText(String.valueOf(DemoData.exerciseCount()));
+        // Chiffres clés du catalogue, comptés dans la base de données
+        DatabaseHelper db = database();
+        ((TextView) findViewById(R.id.stat_programs)).setText(String.valueOf(db.count(DatabaseHelper.PROGRAMMES)));
+        ((TextView) findViewById(R.id.stat_sessions)).setText(String.valueOf(db.count(DatabaseHelper.SESSIONS)));
+        ((TextView) findViewById(R.id.stat_moves)).setText(String.valueOf(db.count(DatabaseHelper.EXERCISES)));
 
         // Apparition de la carte d'accueil au premier affichage
         if (savedInstanceState == null) {

@@ -31,7 +31,7 @@ public class SeancesActivity extends BaseActivity {
         if (!require(NOM, PROGRAMME)) {
             return;
         }
-        program = DemoData.program(getIntent().getIntExtra(PID, -1));
+        program = database().getProgramme(getIntent().getIntExtra(PID, -1));
         if (program == null) {
             finish();
             return;
@@ -50,8 +50,8 @@ public class SeancesActivity extends BaseActivity {
         // Sélection d'une séance : ouverture de ses exercices
         list.setOnItemClickListener((parent, view, pos, id) -> {
             Intent i = next(ExercicesActivity.class);
-            i.putExtra(SEANCE, getString(program.sessions.get(pos).name));
-            i.putExtra(SID, pos);
+            i.putExtra(SEANCE, program.sessions.get(pos).name);
+            i.putExtra(SID, program.sessions.get(pos).id);
             startActivity(i);
         });
     }
@@ -67,14 +67,14 @@ public class SeancesActivity extends BaseActivity {
         labels.clear();
         int validated = 0;
         for (int i = 0; i < program.sessions.size(); i++) {
-            DemoData.Record r = DemoData.record(extra(NOM), program.id, i);
             DemoData.Session session = program.sessions.get(i);
+            DemoData.Record r = database().getProgress(getIntent().getIntExtra(PROFIL_ID, -1), session.id);
             String meta = r.validated
-                    ? getString(R.string.session_badge_done, i + 1)
-                    : getString(R.string.session_badge, i + 1, getString(session.difficulty));
+                    ? getString(R.string.session_badge_done, session.position)
+                    : getString(R.string.session_badge, session.position, getString(session.difficultyLabel()));
             int color = r.validated ? getColor(R.color.green) : WorkoutAdapter.colorForGoal(this, program.goal);
-            WorkoutAdapter.Row row = new WorkoutAdapter.Row(getString(session.name), meta,
-                    getString(session.description),
+            WorkoutAdapter.Row row = new WorkoutAdapter.Row(session.name, meta,
+                    session.description,
                     r.validated ? R.drawable.ic_tick : WorkoutAdapter.iconForGoal(program.goal), color);
             labels.add(row.chips(getString(R.string.session_minutes, session.minutes()),
                     getString(R.string.session_moves, session.exercises.length)));

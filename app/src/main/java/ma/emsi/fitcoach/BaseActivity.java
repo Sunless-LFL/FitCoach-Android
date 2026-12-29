@@ -27,8 +27,14 @@ public abstract class BaseActivity extends AppCompatActivity {
     protected static final String NIVEAU = "NIVEAU";
     protected static final String PROGRAMME = "PROGRAMME";
     protected static final String SEANCE = "SEANCE";
-    protected static final String PID = "PID"; // indice du programme
-    protected static final String SID = "SID"; // indice de la séance
+    protected static final String PID = "PID"; // identifiant du programme
+    protected static final String SID = "SID"; // identifiant de la séance
+    protected static final String PROFIL_ID = "PROFIL_ID"; // identifiant du profil
+
+    // Accès à la base de données SQLite, commun à tous les écrans
+    protected DatabaseHelper database() {
+        return DatabaseHelper.getInstance(this);
+    }
 
     // Affiche le titre de l'écran et la flèche de retour (sauf sur l'accueil)
     protected void configure(int title) {
